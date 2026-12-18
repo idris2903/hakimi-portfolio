@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hakimi Engineers and Contractors — Brand Identity Case Study | Idrish Bhatia</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0D0D0E',
+            charcoal: '#141416',
+            concrete: '#ECEBE7',
+            signal: '#F99E35',
+            signalDeep: '#D97E18',
+            skyArch: '#E4EBFE',
+            blueprint: '#0B1424',
+          },
+          fontFamily: {
+            brand: ['"Myriad Pro"', 'Myriad', '"Source Sans 3"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts: Source Sans 3 (humanist match for Myriad Pro) + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --font-brand: "Myriad Pro", "Myriad", "Source Sans 3", system-ui, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #09090B;
+      color: #111111;
+    }
+
+    body {
+      font-family: var(--font-brand);
+      background-color: #09090B;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .behance-stack {
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      background-color: #0D0D0E;
+      box-shadow: 0 0 120px rgba(0, 0, 0, 0.9);
+    }
+
+    .grid-dark {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .grid-light {
+      background-image:
+        linear-gradient(to right, rgba(13, 13, 14, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13, 13, 14, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .grid-cad {
+      background-image:
+        linear-gradient(to right, rgba(186, 230, 253, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(186, 230, 253, 0.08) 1px, transparent 1px),
+        linear-gradient(to right, rgba(186, 230, 253, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(186, 230, 253, 0.03) 1px, transparent 1px);
+      background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+    }
+
+    /* Clean Export Mode */
+    body.clean-export #studio-nav,
+    body.clean-export #scroll-track,
+    body.clean-export .hide-in-export {
+      display: none !important;
+    }
+    body.clean-export .behance-stack {
+      box-shadow: none;
+    }
+    #exit-export-btn {
+      display: none;
+    }
+    body.clean-export #exit-export-btn {
+      display: inline-flex;
+    }
+
+    /* Exploded anatomy layers */
+    .logo-layer {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, filter 0.25s ease;
+      transform-origin: 163px 126px;
+    }
+    .anatomy-dimmed .logo-layer { opacity: 0.15; }
+    .anatomy-dimmed .logo-layer.is-active {
+      opacity: 1;
+      filter: drop-shadow(0 0 12px rgba(249, 158, 53, 0.55));
+    }
+
+    /* 3D Interactive Card Flip */
+    .flip-scene { perspective: 1600px; }
+    .flip-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 5 / 3;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .flip-card.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+    .flip-face-back { transform: rotateY(180deg); }
+
+    /* Range sliders */
+    input[type="range"].studio-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.24);
+      outline: none;
+    }
+    input[type="range"].studio-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #F99E35;
+      border: 2px solid #0D0D0E;
+      cursor: pointer;
+    }
+    input[type="range"].studio-range::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #F99E35;
+      border: 2px solid #0D0D0E;
+      cursor: pointer;
+    }
+
+    .a4-paper-shadow {
+      box-shadow:
+        0 40px 90px rgba(0, 0, 0, 0.62),
+        0 14px 28px rgba(0, 0, 0, 0.42);
+    }
+  </style>
+</head>
+<body class="selection:bg-signal selection:text-black">
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-track" class="fixed top-0 left-0 right-0 h-[2px] bg-white/10 z-[100]">
+    <div id="scroll-progress" class="h-full bg-signal w-0"></div>
+  </div>
+
+  <!-- Restore button (only visible in Clean Export Mode) -->
+  <button
+    id="exit-export-btn"
+    onclick="toggleCleanExport()"
+    class="fixed bottom-4 right-4 z-[120] items-center gap-2 bg-black/80 hover:bg-black text-white border border-white/25 px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-widest opacity-40 hover:opacity-100 transition cursor-pointer"
+  >
+    <span class="w-1.5 h-1.5 rounded-full bg-signal"></span> Exit Export (Esc)
+  </button>
+
+  <!-- Sticky Sleek Top Navigation Bar -->
+  <header
+    id="studio-nav"
+    class="fixed top-3 left-1/2 -translate-x-1/2 z-[95] w-[96%] max-w-[1360px] h-11 bg-obsidian/85 backdrop-blur-md border border-white/15 px-4 sm:px-5 rounded-full flex items-center justify-between gap-3 shadow-[0_12px_36px_rgba(0,0,0,0.55)]"
+  >
+    <a href="#artboard-01" class="flex items-center gap-2 text-white shrink-0">
+      <div id="nav-mark" class="w-6 h-5"></div>
+      <span class="font-brand font-bold text-sm tracking-[0.04em]">HAKIMI</span>
+    </a>
+
+    <nav class="hidden xl:flex items-center gap-3.5 font-mono text-[10px] uppercase tracking-[0.1em] text-white/65">
+      <a href="#artboard-01" class="hover:text-signal transition">01 Cover</a>
+      <a href="#artboard-02" class="hover:text-signal transition">02 Brief</a>
+      <a href="#artboard-03" class="hover:text-signal transition">03 Concept</a>
+      <a href="#artboard-04" class="hover:text-signal transition">04 Anatomy</a>
+      <a href="#artboard-05" class="hover:text-signal transition">05 Colour</a>
+      <a href="#artboard-06" class="hover:text-signal transition">06 Type</a>
+      <a href="#artboard-07" class="text-signal hover:text-white transition">07 Helmet</a>
+      <a href="#artboard-08" class="hover:text-signal transition">08 Cards</a>
+      <a href="#artboard-09" class="hover:text-signal transition">09 Letterhead</a>
+      <a href="#artboard-10" class="hover:text-signal transition">10 CAD</a>
+      <a href="#artboard-11" class="hover:text-signal transition">11 Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-2.5 shrink-0">
+      <span class="hidden sm:inline font-mono text-[9px] text-white/40 uppercase tracking-wider">Esc exits</span>
+      <button
+        onclick="toggleCleanExport()"
+        class="bg-signal hover:bg-white text-black px-3.5 py-1 rounded-full font-mono text-[10px] font-semibold uppercase tracking-[0.08em] transition cursor-pointer"
+      >
+        Clean Export Mode
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN SEAMLESS 1400PX BEHANCE ARTBOARD STACK -->
+  <main class="behance-stack">
+
+    <!-- ================================================================
+         ARTBOARD 01 — COVER (#0D0D0E)
+    ================================================================= -->
+    <section
+      id="artboard-01"
+      class="relative min-h-[88vh] bg-obsidian grid-dark text-white flex flex-col justify-between px-6 sm:px-14 lg:px-20 pt-24 pb-12 overflow-hidden border-b border-white/10"
+    >
+      <div class="pointer-events-none absolute -right-24 top-0 h-full w-56 bg-signal/10 -skew-x-[16.7deg] border-l border-signal/35"></div>
+      <div class="pointer-events-none absolute -right-10 top-0 h-full w-2.5 bg-signal -skew-x-[16.7deg]"></div>
+
+      <div class="relative z-10 flex flex-wrap justify-between items-center gap-3 border-b border-white/10 pb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-white/55">
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-signal"></span> BRAND IDENTITY CASE STUDY · 01</span>
+        <span>DAHOD, GUJARAT · EST. 2020</span>
+      </div>
+
+      <div class="relative z-10 my-auto py-16 flex flex-col items-center text-center">
+        <div id="hero-logo" class="w-[230px] sm:w-[300px] md:w-[340px] aspect-[327/252] mb-5 drop-shadow-[0_0_50px_rgba(249,158,53,0.18)]"></div>
+        <h1 class="font-brand font-bold text-5xl sm:text-7xl md:text-[78px] leading-[0.95] tracking-[0.02em] uppercase text-white">
+          HAKIMI
+        </h1>
+        <p class="font-brand font-normal text-base sm:text-xl tracking-[0.04em] text-signal mt-2">
+          Engineers and Contractors
+        </p>
+        <p class="font-brand font-normal text-xs sm:text-[14px] tracking-[0.08em] text-white mt-1.5">
+          Planning - Consulting - Contracting
+        </p>
+      </div>
+
+      <div class="relative z-10 border-t border-white/15 pt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 font-mono text-[11px]">
+        <div><span class="block text-[9px] uppercase tracking-[0.18em] text-signal mb-1">Client</span><span>Hakimi Engineers &amp; Contractors</span></div>
+        <div><span class="block text-[9px] uppercase tracking-[0.18em] text-signal mb-1">Location</span><span>Dahod, Gujarat</span></div>
+        <div><span class="block text-[9px] uppercase tracking-[0.18em] text-signal mb-1">Established</span><span>2020</span></div>
+        <div><span class="block text-[9px] uppercase tracking-[0.18em] text-signal mb-1">Discipline</span><span>Brand Identity &amp; Collateral</span></div>
+        <div><span class="block text-[9px] uppercase tracking-[0.18em] text-signal mb-1">Typeface</span><span>Myriad Pro</span></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ARTBOARD 02 — PROJECT BRIEF & STRATEGY (#ECEBE7)
+    ================================================================= -->
+    <section
+      id="artboard-02"
+      class="bg-concrete grid-light text-obsidian px-6 sm:px-14 lg:px-20 py-20 lg:py-28 border-b border-obsidian/10"
+    >
+      <div class="flex flex-wrap justify-between items-baseline gap-4 border-b border-obsidian/15 pb-4 mb-14">
+        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-obsidian/70 flex items-center gap-2">
+          <span class="w-2 h-2 bg-signal"></span> 02 / PROJECT BRIEF &amp; STRATEGY
+        </span>
+        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-obsidian/45">DAHOD, GUJARAT</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-14">
+        <div class="lg:col-span-7 space-y-5">
+          <h2 class="font-brand font-bold text-3xl sm:text-5xl leading-[1.08] tracking-[-0.015em]">
+            Founded in 2020 by <span class="text-signalDeep">Er. Idris Modi</span> &amp; <span class="text-signalDeep">Er. Yusuf Godhrawala</span>.
+          </h2>
+          <p class="text-base sm:text-[17px] text-obsidian/80 leading-relaxed max-w-2xl">
+            Based in Dahod, Gujarat, Hakimi Engineers and Contractors handles planning, consulting, and contracting across independent homes, multi-storey apartment buildings, and commercial shops—each requiring disciplined spatial planning and reliable site execution.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 divide-y divide-obsidian/15 border-t border-b border-obsidian/15 font-mono text-xs">
+          <div class="py-3.5 flex justify-between gap-4"><span class="text-obsidian/50 uppercase text-[10px]">Er. Idris Modi</span><span class="font-semibold">+91 88662 25978</span></div>
+          <div class="py-3.5 flex justify-between gap-4"><span class="text-obsidian/50 uppercase text-[10px]">Er. Yusuf Godhrawala</span><span class="font-semibold">+91 84603 82858</span></div>
+          <div class="py-3.5 flex justify-between gap-4"><span class="text-obsidian/50 uppercase text-[10px]">Qualification</span><span class="font-semibold">B.E. Civil</span></div>
+          <div class="py-3.5 flex justify-between gap-4"><span class="text-obsidian/50 uppercase text-[10px]">Project Year</span><span class="font-semibold">2020–2026</span></div>
+        </div>
+      </div>
+
+      <!-- 4 Concise Deliverables Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white border border-obsidian/15 p-6">
+          <div class="font-mono text-[10px] text-signalDeep uppercase tracking-widest mb-2">01</div>
+          <h3 class="font-brand font-bold text-lg mb-1">Identity System</h3>
+          <p class="text-xs text-obsidian/70 leading-relaxed">4-layer emblem, Myriad Pro lockup, colour rules, and surface usage standards.</p>
+        </div>
+        <div class="bg-white border border-obsidian/15 p-6">
+          <div class="font-mono text-[10px] text-signalDeep uppercase tracking-widest mb-2">02</div>
+          <h3 class="font-brand font-bold text-lg mb-1">Print Stationery</h3>
+          <p class="text-xs text-obsidian/70 leading-relaxed">Zero-overlap visiting cards, executive A4 letterhead, and corporate envelope.</p>
+        </div>
+        <div class="bg-white border border-obsidian/15 p-6">
+          <div class="font-mono text-[10px] text-signalDeep uppercase tracking-widest mb-2">03</div>
+          <h3 class="font-brand font-bold text-lg mb-1">Site Gear &amp; Apparel</h3>
+          <p class="text-xs text-obsidian/70 leading-relaxed">Engraved safety helmets and high-visibility site hoardings built for clarity.</p>
+        </div>
+        <div class="bg-white border border-obsidian/15 p-6">
+          <div class="font-mono text-[10px] text-signalDeep uppercase tracking-widest mb-2">04</div>
+          <h3 class="font-brand font-bold text-lg mb-1">CAD Title Block</h3>
+          <p class="text-xs text-obsidian/70 leading-relaxed">Branded architectural blueprint sheets tailored to residential floor plans.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ARTBOARD 03 — CONCEPT DEVELOPMENT SKETCHES (#141416)
+    ================================================================= -->
+    <section
+      id="artboard-03"
+      class="bg-charcoal grid-dark text-white px-6 sm:px-14 lg:px-20 py-20 lg:py-28 border-b border-white/10"
+    >
+      <div class="flex flex-wrap justify-between items-baseline gap-4 border-b border-white/10 pb-4 mb-12">
+        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal flex items-center gap-2">
+          <span class="w-2 h-2 bg-signal"></span> 03 / CONCEPT DEVELOPMENT SKETCHES
+        </span>
+        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">4 ELEMENTS → 1 COMPOSITE MARK</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8" id="concept-cards"></div>
+
+      <div class="bg-obsidian border border-signal/35 p-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-widest text-signal mb-1">Composite Result</div>
+          <div class="font-brand font-bold text-xl">All four engineering pillars locked inside a single circular emblem.</div>
+        </div>
+        <div id="concept-composite" class="w-28 aspect-[327/252] shrink-0"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ARTBOARD 04 — INTERACTIVE LOGO ANATOMY EXPLORER (#0D0D0E)
+    ================================================================= -->
+    <section
+      id="artboard-04"
+      class="bg-obsidian text-white px-6 sm:px-14 lg:px-20 py-20 lg:py-28 border-b border-white/10"
+    >
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-5 mb-12">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal flex items-center gap-2 mb-2">
+            <span class="w-2 h-2 bg-signal"></span> 04 / INTERACTIVE LOGO ANATOMY
+          </span>
+          <h2 class="font-brand font-bold text-3xl sm:text-5xl">Explode Layers &amp; Clearspace</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 hide-in-export">
+          <label class="flex items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-white/75">
+            <span>0%</span>
+            <input id="explode-slider" type="range" min="0" max="100" value="0" oninput="updateExplode(this.value)" class="studio-range w-36 sm:w-44" />
+            <span id="explode-val">0%</span>
+          </label>
+          <button onclick="resetExplode()" class="border border-white/25 hover:border-signal px-3 py-1.5 font-mono text-[10px] uppercase hover:text-signal transition cursor-pointer">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 bg-[#09090B] border border-white/10 p-6 sm:p-10 flex items-center justify-center min-h-[380px] sm:min-h-[440px]">
+          <svg id="anatomy-svg" viewBox="-70 -45 467 342" class="w-full max-w-[540px] h-auto overflow-visible"></svg>
+        </div>
+
+        <div class="lg:col-span-5 space-y-3">
+          <button onclick="focusAnatomy('gear')" data-chip="gear" class="anatomy-chip w-full text-left p-4 border border-white/15 hover:border-signal bg-white/[0.03] transition cursor-pointer">
+            <div class="flex justify-between font-mono text-[10px] uppercase tracking-widest text-signal mb-1"><span>01 · Open Gear</span><span>Structure &amp; Progress</span></div>
+            <p class="text-xs text-white/70">Unifies civil precision, reliability, and continuous momentum in #F99E35.</p>
+          </button>
+          <button onclick="focusAnatomy('excavator')" data-chip="excavator" class="anatomy-chip w-full text-left p-4 border border-white/15 hover:border-signal bg-white/[0.03] transition cursor-pointer">
+            <div class="flex justify-between font-mono text-[10px] uppercase tracking-widest text-signal mb-1"><span>02 · Excavator Arm</span><span>Heavy Excavation</span></div>
+            <p class="text-xs text-white/70">Represents ground-up contracting and on-site execution strength.</p>
+          </button>
+          <button onclick="focusAnatomy('building')" data-chip="building" class="anatomy-chip w-full text-left p-4 border border-white/15 hover:border-signal bg-white/[0.03] transition cursor-pointer">
+            <div class="flex justify-between font-mono text-[10px] uppercase tracking-widest text-signal mb-1"><span>03 · Apartment Towers</span><span>Multi-Storey Builds</span></div>
+            <p class="text-xs text-white/70">Highlights commercial complexes and vertical residential planning.</p>
+          </button>
+          <button onclick="focusAnatomy('house')" data-chip="house" class="anatomy-chip w-full text-left p-4 border border-white/15 hover:border-signal bg-white/[0.03] transition cursor-pointer">
+            <div class="flex justify-between font-mono text-[10px] uppercase tracking-widest text-signal mb-1"><span>04 · Residential House</span><span>Residential Homes</span></div>
+            <p class="text-xs text-white/70">Anchors the emblem in family homes crafted with lasting detail.</p>
+          </button>
+          <div class="border-t border-white/15 pt-3 font-mono text-[10px] text-white/50">
+            Minimum Clearspace: Maintain <strong class="text-white">1× tooth height</strong> around all four sides.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ARTBOARD 05 — COLOUR SYSTEM (#FFFFFF)
+    ================================================================= -->
+    <section
+      id="artboard-05"
+      class="bg-white text-obsidian px-6 sm:px-14 lg:px-20 py-20 lg:py-28 border-b border-obsidian/10"
+    >
+      <div class="flex flex-wrap justify-between items-baseline gap-4 border-b border-obsidian/15 pb-4 mb-12">
+        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-obsidian/70 flex items-center gap-2">
+          <span class="w-2 h-2 bg-signal"></span> 05 / COLOUR SYSTEM
+        </span>
+        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-obsidian/45">CLICK ANY SWATCH TO COPY HEX</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <button onclick="copyHex('#F99E35', 'Construction Orange')" class="text-left border border-obsidian/15 hover:-translate-y-1 transition cursor-pointer flex flex-col">
+          <div class="h-44 bg-[#F99E35]"></div>
+          <div class="p-4 space-y-1">
+            <div class="font-brand font-bold text-base">Construction Orange</div>
+            <div class="font-mono text-xs text-obsidian/80">HEX #F99E35 · 40% Accent</div>
+            <div class="font-mono text-[10px] text-obsidian/55">RGB 249, 158, 53</div>
+            <div class="font-mono text-[10px] text-obsidian/55">CMYK 0, 44, 88, 0</div>
+          </div>
+        </button>
+
+        <button onclick="copyHex('#000000', 'Ink Black')" class="text-left border border-obsidian/15 hover:-translate-y-1 transition cursor-pointer flex flex-col">
+          <div class="h-44 bg-[#000000]"></div>
+          <div class="p-4 space-y-1">
+            <div class="font-brand font-bold text-base">Ink Black</div>
+            <div class="font-mono text-xs text-obsidian/80">HEX #000000 · 30% Primary</div>
+            <div class="font-mono text-[10px] text-obsidian/55">RGB 0, 0, 0</div>
+            <div class="font-mono text-[10px] text-obsidian/55">CMYK 0, 0, 0, 100</div>
+          </div>
+        </button>
+
+        <button onclick="copyHex('#FFFFFF', 'Pure White')" class="text-left border border-obsidian/15 hover:-translate-y-1 transition cursor-pointer flex flex-col">
+          <div class="h-44 bg-[#FFFFFF] border-b border-obsidian/10"></div>
+          <div class="p-4 space-y-1">
+            <div class="font-brand font-bold text-base">Pure White</div>
+            <div class="font-mono text-xs text-obsidian/80">HEX #FFFFFF · 20% Canvas</div>
+            <div class="font-mono text-[10px] text-obsidian/55">RGB 255, 255, 255</div>
+            <div class="font-mono text-[10px] text-obsidian/55">CMYK 0, 0, 0, 0</div>
+          </div>
+        </button>
+
+        <button onclick="copyHex('#ECEBE7', 'Warm Concrete')" class="text-left border border-obsidian/15 hover:-translate-y-1 transition cursor-pointer flex flex-col">
+          <div class="h-44 bg-[#ECEBE7] border-b border-obsidian/10"></div>
+          <div class="p-4 space-y-1">
+            <div class="font-brand font-bold text-base">Warm Concrete</div>
+            <div class="font-mono text-xs text-obsidian/80">HEX #ECEBE7 · 10% Surface</div>
+            <div class="font-mono text-[10px] text-obsidian/55">RGB 236, 235, 231</div>
+            <div class="font-mono text-[10px] text-obsidian/55">CMYK 6, 5, 8, 0</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-black text-white p-10 flex flex-col items-center text-center border border-obsidian/20">
+          <div id="usage-dark-mark" class="w-40 aspect-[327/252] mb-3"></div>
+          <div class="font-brand font-bold text-2xl tracking-[0.02em] leading-none">HAKIMI</div>
+          <div class="font-brand font-normal text-xs text-[#F99E35] mt-1">Engineers and Contractors</div>
+          <div class="font-brand font-normal text-[10.5px] text-white mt-0.5 tracking-[0.05em]">Planning - Consulting - Contracting</div>
+          <div class="font-mono text-[9.5px] uppercase tracking-widest text-signal mt-4">Dark Surface · #FFFFFF Interior</div>
+        </div>
+        <div class="bg-white text-[#111111] p-10 flex flex-col items-center text-center border border-obsidian/20">
+          <div id="usage-light-mark" class="w-40 aspect-[327/252] mb-3"></div>
+          <div class="font-brand font-bold text-2xl tracking-[0.02em] leading-none text-black">HAKIMI</div>
+          <div class="font-brand font-normal text-xs text-[#F99E35] mt-1">Engineers and Contractors</div>
+          <div class="font-brand font-normal text-[10.5px] text-[#222222] mt-0.5 tracking-[0.05em]">Planning - Consulting - Contracting</div>
+          <div class="font-mono text-[9.5px] uppercase tracking-widest text-signalDeep mt-4">Light Surface · #111111 Interior</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ARTBOARD 06 — TYPOGRAPHY SPECIMEN: MYRIAD PRO (#ECEBE7)
+    ================================================================= -->
+    <section
+      id="artboard-06"
+      class="bg-concrete text-obsidian px-6 sm:px-14 lg:px-20 py-20 lg:py-28 border-b border-obsidian/10"
+    >
+      <div class="flex flex-wrap justify-between items-baseline gap-4 border-b border-obsidian/15 pb-4 mb-12">
+        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-obsidian/70 flex items-center gap-2">
+          <span class="w-2 h-2 bg-signal"></span> 06 / TYPOGRAPHY SPECIMEN — MYRIAD PRO
+        </span>
+        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-obsidian/45">SOURCE SANS 3 FALLBACK</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-10">
+        <div class="lg:col-span-4">
+          <div class="font-brand font-bold text-[104px] sm:text-[132px] leading-[0.86] text-obsidian">Aa<span class="text-signal">.</span></div>
+          <p class="font-mono text-[10px] text-obsidian/60 leading-relaxed mt-4">
+            Primary brand typeface: <strong>Myriad Pro</strong>. Browsers without Adobe Myriad Pro installed locally automatically render <strong>Source Sans 3</strong>, a closely matched humanist sans-serif.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 divide-y divide-obsidian/15 border-t border-b border-obsidian/15">
+          <div class="py-4 flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-2">
+            <span class="font-mono text-[10px] uppercase text-signalDeep">Bold 700 · Line 1 (~71% gear width)</span>
+            <span class="font-brand font-bold text-3xl">HAKIMI</span>
+          </div>
+          <div class="py-4 flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-2">
+            <span class="font-mono text-[10px] uppercase text-obsidian/55">Regular 400 · Line 2 (#F99E35)</span>
+            <span class="font-brand font-normal text-xl text-signal">Engineers and Contractors</span>
+          </div>
+          <div class="py-4 flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-2">
+            <span class="font-mono text-[10px] uppercase text-obsidian/55">Regular 400 · Line 3 (~100% gear width)</span>
+            <span class="font-brand font-normal text-base tracking-[0.04em]">Planning - Consulting - Contracting</span>
+          </div>
+          <div class="py-4 font-brand text-sm tracking-wide text-obsidian/75">
+            ABCDEFGHIJKLMNOPQRSTUVWXYZ · abcdefghijklmnopqrstuvwxyz · 0123456789
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-obsidian/15 p-6">
+        <label class="block font-mono text-[10px] uppercase tracking-widest text-obsidian/55 mb-2">Live Editable Type Specimen</label>
+        <input
+          type="text"
+          value="Precision planning, solid foundations, built for Dahod."
+          class="w-full font-brand font-bold text-2xl sm:text-3xl text-obsidian bg-transparent border-b border-obsidian/20 focus:border-signal focus:outline-none pb-2"
+        />
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ARTBOARD 07 — ★ 3D ENGRAVED SAFETY HELMET (SINGLE UNIFIED SVG)
+    ================================================================= -->
+    <section
+      id="artboard-07"
+      class="bg-charcoal text-white px-6 sm:px-14 lg:px-20 py-20 lg:py-28 border-b border-white/10 overflow-hidden"
+    >
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/15 pb-5 mb-8">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal flex items-center gap-2 mb-2">
+            <span class="w-2 h-2 bg-signal"></span> 07 / 3D ENGRAVED SAFETY HELMET
+          </span>
+          <h2 class="font-brand font-bold text-3xl sm:text-5xl">Front Dome Engraving</h2>
+        </div>
+        <div class="font-mono text-[10px] uppercase tracking-widest text-white/55">
+          Single Unified SVG · ClipPath Locked at cx=600
+        </div>
+      </div>
+
+      <!-- Unified 1200x680 SVG Stage (ZERO floating HTML overlays) -->
+      <div id="helmet-stage" class="relative w-full bg-[#0E0E10] border border-white/10 shadow-[0_32px_80px_rgba(0,0,0,0.65)] overflow-hidden">
+        <svg id="helmetSvg" viewBox="0 0 1200 680" class="w-full h-auto block" role="img" aria-label="3D Engraved Hakimi Safety Helmet">
+          <defs>
+            <!-- Subtle concrete noise texture -->
+            <filter id="concreteNoise" x="0%" y="0%" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" stitchTiles="stitch" result="noise"/>
+              <feColorMatrix type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.14 0" in="noise" result="grayNoise"/>
+              <feComposite operator="in" in="grayNoise" in2="SourceGraphic"/>
+            </filter>
+
+            <!-- Studio backdrop & warm left rim light -->
+            <radialGradient id="studioWarmGlow" cx="22%" cy="35%" r="58%">
+              <stop offset="0%" stop-color="#F99E35" stop-opacity="0.16"/>
+              <stop offset="52%" stop-color="#19191D" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#0E0E10" stop-opacity="1"/>
+            </radialGradient>
+
+            <!-- Concrete plinth gradients -->
+            <linearGradient id="plinthTopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#5E5E60"/>
+              <stop offset="100%" stop-color="#4A4A4C"/>
+            </linearGradient>
+            <linearGradient id="plinthFrontGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#3D3D40"/>
+              <stop offset="100%" stop-color="#262628"/>
+            </linearGradient>
+
+            <!-- Soft ground shadow blur -->
+            <filter id="contactBlur" x="-30%" y="-80%" width="160%" height="260%">
+              <feGaussianBlur stdDeviation="12"/>
+            </filter>
+
+            <!-- Dynamic Helmet Shell Gradient (updated by JS finish buttons) -->
+            <radialGradient id="shellGrad" cx="38%" cy="28%" r="72%">
+              <stop id="shellStop0" offset="0%" stop-color="#FFFFFF"/>
+              <stop id="shellStop1" offset="38%" stop-color="#EFEFEB"/>
+              <stop id="shellStop2" offset="74%" stop-color="#D2D2CE"/>
+              <stop id="shellStop3" offset="100%" stop-color="#A6A6A0"/>
+            </radialGradient>
+
+            <!-- Visor brim gradient -->
+            <linearGradient id="brimGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop id="brimStop0" offset="0%" stop-color="#F7F7F4"/>
+              <stop id="brimStop1" offset="55%" stop-color="#D8D8D3"/>
+              <stop id="brimStop2" offset="100%" stop-color="#9E9E99"/>
+            </linearGradient>
+
+            <!-- Explicit Helmet Dome ClipPath (guarantees logo NEVER leaves helmet) -->
+            <clipPath id="helmetDomeClip">
+              <path d="M 600,112 C 455,112 348,225 325,422 C 420,468 780,468 875,422 C 852,225 745,112 600,112 Z"/>
+            </clipPath>
+
+            <!-- Realistic Recessed Engraving Filter -->
+            <filter id="engraveFilter" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="1.2" dy="1.4" stdDeviation="0.9" flood-color="#000000" flood-opacity="0.48"/>
+              <feDropShadow dx="-0.8" dy="-0.8" stdDeviation="0.6" flood-color="#FFFFFF" flood-opacity="0.55"/>
+            </filter>
+          </defs>
+
+          <!-- 1. Studio Background -->
+          <rect width="1200" height="680" fill="#0E0E10"/>
+          <rect width="1200" height="680" fill="url(#studioWarmGlow)"/>
+
+          <!-- 2. Architectural Poured Concrete Plinth -->
+          <polygon points="140,506 1060,506 1085,522 115,522" fill="url(#plinthTopGrad)"/>
+          <rect x="115" y="522" width="970" height="158" fill="url(#plinthFrontGrad)"/>
+          <rect x="115" y="506" width="970" height="174" filter="url(#concreteNoise)" opacity="0.65" pointer-events="none"/>
+          <line x1="140" y1="506" x2="1060" y2="506" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          <ellipse cx="600" cy="518" rx="300" ry="18" fill="#000000" opacity="0.68" filter="url(#contactBlur)"/>
+
+          <!-- 3. Subtle Inner Suspension Harness & Orange Ratchet Peeking Behind Brim -->
+          <path d="M352,442 C410,492 790,492 848,442" fill="none" stroke="#18181C" stroke-width="18"/>
+          <circle cx="842" cy="456" r="10" fill="#F99E35" stroke="#111111" stroke-width="2"/>
+          <circle cx="358" cy="456" r="8" fill="#2A2A30"/>
+
+          <!-- 4. Side Earmuff Accessory Slot Lugs -->
+          <rect id="lugLeft" x="312" y="384" width="30" height="44" rx="5" fill="#C4C4BF" stroke="rgba(0,0,0,0.25)" stroke-width="1.5"/>
+          <rect id="lugRight" x="858" y="384" width="30" height="44" rx="5" fill="#9E9E99" stroke="rgba(0,0,0,0.3)" stroke-width="1.5"/>
+
+          <!-- 5. Main Outer Helmet Dome Shell -->
+          <path
+            id="helmetDomePath"
+            d="M 600,112 C 455,112 348,225 325,422 C 420,468 780,468 875,422 C 852,225 745,112 600,112 Z"
+            fill="url(#shellGrad)"
+          />
+
+          <!-- Inside-Dome Specular Highlight, Bounce Shadow & Ambient Rim Shadow -->
+          <g clip-path="url(#helmetDomeClip)" pointer-events="none">
+            <!-- Left-top glossy specular band -->
+            <ellipse cx="448" cy="218" rx="92" ry="138" fill="#FFFFFF" opacity="0.26" transform="rotate(24 448 218)"/>
+            <!-- Right-side cool bounce shadow crescent -->
+            <path d="M740,120 C840,210 865,330 875,440 L900,440 L900,110 Z" fill="#000000" opacity="0.16"/>
+            <!-- Lower inner ambient occlusion above brim crease -->
+            <path d="M315,414 C420,462 780,462 885,414 L885,470 L315,470 Z" fill="#000000" opacity="0.15"/>
+          </g>
+
+          <!-- 6. Sculpted Crown Ridges (Strictly OUTSIDE logo zone y=228..434) -->
+          <g pointer-events="none">
+            <!-- Center Dorsal Ridge (stops at y=220) -->
+            <path id="ridgeCenter" d="M 572,114 L 628,114 L 634,175 L 626,220 L 574,220 L 566,175 Z" fill="#EFEFEB" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>
+            <path d="M572,114 L566,175 L574,220" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2"/>
+            <path d="M628,114 L634,175 L626,220" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="2.2"/>
+            <path d="M574,222 L626,222" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="3"/>
+
+            <!-- Left Swept Rib (inner edge left of x=480) -->
+            <path id="ribLeft" d="M 538,125 C 482,155 432,235 415,392 L 444,398 C 458,248 500,175 550,138 Z" fill="#E5E5E0" opacity="0.85"/>
+            <path d="M 538,125 C 482,155 432,235 415,392" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.8"/>
+
+            <!-- Right Swept Rib (inner edge right of x=720) -->
+            <path id="ribRight" d="M 662,125 C 718,155 768,235 785,392 L 756,398 C 742,248 700,175 650,138 Z" fill="#D0D0CB" opacity="0.85"/>
+            <path d="M 662,125 C 718,155 768,235 785,392" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.8"/>
+          </g>
+
+          <!-- 7. ENGRAVED HAKIMI LOGO + 3-LINE LOCKUP (CLIPPED INSIDE DOME, DEAD-CENTER cx=600) -->
+          <g id="helmetEngravedLogo" clip-path="url(#helmetDomeClip)" filter="url(#engraveFilter)">
+            <g id="helmetLogoScaleGroup" transform="translate(600, 330) scale(1) translate(-600, -330)">
+              <!-- Exact 4-layer Hakimi mark: x=515..685, y=234..365 -->
+              <g id="helmetEmblemGroup" transform="translate(515, 234) scale(0.52)"></g>
+              <!-- Exact 3-line Myriad Pro Lockup: x=600, y=389..424 -->
+              <text id="helmetTxt1" x="600" y="389" text-anchor="middle" font-family="'Myriad Pro','Myriad','Source Sans 3',sans-serif" font-weight="700" font-size="25" letter-spacing="1.2" fill="#1A1A1C">HAKIMI</text>
+              <text id="helmetTxt2" x="600" y="407" text-anchor="middle" font-family="'Myriad Pro','Myriad','Source Sans 3',sans-serif" font-weight="400" font-size="11.2" letter-spacing="0.2" fill="#F99E35">Engineers and Contractors</text>
+              <text id="helmetTxt3" x="600" y="424" text-anchor="middle" font-family="'Myriad Pro','Myriad','Source Sans 3',sans-serif" font-weight="400" font-size="9.8" letter-spacing="0.6" fill="#1A1A1C">Planning - Consulting - Contracting</text>
+            </g>
+          </g>
+
+          <!-- Optional Engraving Safe Zone Guide (OFF by default) -->
+          <rect
+            id="helmetSafeZone"
+            x="505" y="228" width="190" height="206"
+            rx="8" fill="none" stroke="#F99E35" stroke-width="1.5" stroke-dasharray="6 5"
+            class="hidden"
+            pointer-events="none"
+          />
+
+          <!-- 8. Front Curved Visor Brim -->
+          <path
+            d="M 300,425 C 425,470 775,470 900,425 C 920,446 875,474 825,495 C 720,528 480,528 375,495 C 325,474 280,446 300,425 Z"
+            fill="url(#brimGrad)"
+            stroke="rgba(0,0,0,0.18)"
+            stroke-width="1"
+          />
+          <path d="M 318,423 C 422,466 778,466 882,423" fill="none" stroke="rgba(0,0,0,0.28)" stroke-width="3"/>
+          <path d="M 306,442 C 425,488 775,488 894,442" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="1.6"/>
+        </svg>
+
+        <!-- Optional Custom 3D Photo Overlay -->
+        <img id="helmetCustomPhoto" alt="Custom 3D Safety Helmet" class="hidden absolute inset-0 w-full h-full object-cover" />
+      </div>
+
+      <!-- Interactive Helmet Toolbar (hidden in Clean Export Mode) -->
+      <div class="mt-5 bg-white/[0.04] border border-white/15 p-4 flex flex-wrap items-center justify-between gap-4 hide-in-export font-mono text-[10px] uppercase tracking-wider">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-white/50 mr-1">Shell:</span>
+          <button onclick="setHelmetFinish('white', this)" class="h-finish-btn bg-white text-black font-semibold px-3 py-1.5 cursor-pointer">Matte White</button>
+          <button onclick="setHelmetFinish('black', this)" class="h-finish-btn border border-white/25 text-white/80 hover:border-signal px-3 py-1.5 cursor-pointer">Matte Black</button>
+          <button onclick="setHelmetFinish('orange', this)" class="h-finish-btn border border-white/25 text-white/80 hover:border-signal px-3 py-1.5 cursor-pointer">Safety Orange</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-white/50 mr-1">Engraving:</span>
+          <button id="engrave-color-btn" onclick="setEngraveStyle('color')" class="bg-signal text-black font-semibold px-3 py-1.5 cursor-pointer">Colour-Filled Deboss</button>
+          <button id="engrave-blind-btn" onclick="setEngraveStyle('blind')" class="border border-white/25 text-white/80 hover:border-signal px-3 py-1.5 cursor-pointer">Blind Deboss</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="flex items-center gap-2 text-white/75">
+            <span>Scale</span>
+            <input id="helmetScaleSlider" type="range" min="85" max="112" value="100" oninput="setHelmetLogoScale(this.value)" class="studio-range w-24" />
+            <span id="helmetScaleVal">100%</span>
+          </label>
+          <button onclick="setHelmetLogoScale(100)" class="border border-white/20 px-2.5 py-1 hover:border-signal cursor-pointer">Reset</button>
+          <button id="safezone-btn" onclick="toggleHelmetSafeZone()" class="border border-white/25 px-3 py-1.5 hover:border-signal cursor-pointer">Show Safe Zone</button>
+          <label class="border border-signal/60 text-signal hover:bg-signal hover:text-black px-3 py-1.5 cursor-pointer transition">
+            Upload Photo
+            <input type="file" accept="image/*" class="hidden" onchange="uploadHelmetPhoto(event)" />
+          </label>
+          <button id="backToVectorBtn" onclick="resetHelmetPhoto()" class="hidden border border-white/30 px-3 py-1.5 text-white hover:border-signal cursor-pointer">Back to Vector 3D</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ARTBOARD 08 — INTERACTIVE VISITING CARD SHOWCASE (1125×675)
+    ================================================================= -->
+    <section
+      id="artboard-08"
+      class="bg-obsidian text-white px-6 sm:px-14 lg:px-20 py-24 lg:py-32 border-b border-white/10 overflow-hidden"
+    >
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-white/15 pb-6 mb-10">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal flex items-center gap-2 mb-2">
+            <span class="w-2 h-2 bg-signal"></span> 08 / INTERACTIVE VISITING CARD SHOWCASE
+          </span>
+          <h2 class="font-brand font-bold text-4xl sm:text-5xl">Zero-Overlap Print Cards</h2>
+        </div>
+        <span class="font-mono text-[10px] uppercase tracking-widest border border-signal/50 bg-signal/10 px-3 py-1 text-signal">1125 × 675 PX · 5:3</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-white/[0.04] border border-white/15 p-3 mb-12 hide-in-export font-mono text-[10px] uppercase">
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="setCardView('spread', this)" class="card-tab-btn bg-signal text-black font-semibold px-3.5 py-1.5 cursor-pointer">Studio Spread</button>
+          <button onclick="setCardView('flip', this)" class="card-tab-btn border border-white/20 text-white/75 hover:border-signal px-3.5 py-1.5 cursor-pointer">3D Interactive Flip</button>
+          <button onclick="setCardView('fan', this)" class="card-tab-btn border border-white/20 text-white/75 hover:border-signal px-3.5 py-1.5 cursor-pointer">Stacked Fan</button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="proof-btn" onclick="toggleCardProof()" class="border border-signal/60 text-signal px-3 py-1.5 cursor-pointer">Proof: Clean Proof</button>
+          <button id="bevel-btn" onclick="toggleCardBevel()" class="border border-white/25 text-white/80 px-3 py-1.5 cursor-pointer">Logo: Flat Vector</button>
+        </div>
+      </div>
+
+      <div id="vc-mode-spread" class="vc-mode-panel grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div>
+          <div id="vc-spread-front" class="aspect-[5/3] w-full shadow-[0_30px_75px_rgba(0,0,0,0.68)] ring-1 ring-white/10"></div>
+          <div class="font-mono text-[10px] uppercase tracking-widest text-white/50 mt-3">Front Card · Crane &amp; Skyline</div>
+        </div>
+        <div>
+          <div id="vc-spread-back" class="aspect-[5/3] w-full shadow-[0_30px_75px_rgba(0,0,0,0.68)] ring-1 ring-white/10"></div>
+          <div class="font-mono text-[10px] uppercase tracking-widest text-white/50 mt-3">Back Card · Safe-Zone Clipped + 41×41 QR</div>
+        </div>
+      </div>
+
+      <div id="vc-mode-flip" class="vc-mode-panel hidden max-w-[740px] mx-auto">
+        <div class="flip-scene" onclick="document.getElementById('vc-flip-card').classList.toggle('is-flipped')">
+          <div class="flip-card" id="vc-flip-card">
+            <div class="flip-face ring-1 ring-white/15" id="vc-flip-front"></div>
+            <div class="flip-face flip-face-back ring-1 ring-white/15" id="vc-flip-back"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="vc-mode-fan" class="vc-mode-panel hidden relative max-w-[960px] mx-auto min-h-[340px] sm:min-h-[460px] flex items-center justify-center py-8">
+        <div id="vc-fan-back" class="absolute w-[74%] sm:w-[60%] max-w-[560px] aspect-[5/3] shadow-2xl ring-1 ring-white/15 translate-x-10 sm:translate-x-24 -translate-y-4 rotate-6"></div>
+        <div id="vc-fan-front" class="relative z-10 w-[78%] sm:w-[62%] max-w-[580px] aspect-[5/3] shadow-2xl ring-1 ring-white/15 -translate-x-6 sm:-translate-x-14 translate-y-4 -rotate-3"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ARTBOARD 09 — EXECUTIVE A4 LETTERHEAD & ENVELOPE (#141416)
+    ================================================================= -->
+    <section
+      id="artboard-09"
+      class="bg-charcoal text-white px-6 sm:px-14 lg:px-20 py-24 lg:py-32 border-b border-white/10 overflow-hidden"
+    >
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/15 pb-5 mb-12">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal flex items-center gap-2 mb-2">
+            <span class="w-2 h-2 bg-signal"></span> 09 / EXECUTIVE A4 LETTERHEAD &amp; ENVELOPE
+          </span>
+          <h2 class="font-brand font-bold text-3xl sm:text-5xl">Corporate Stationery</h2>
+        </div>
+        <div class="flex gap-2 hide-in-export font-mono text-[10px] uppercase">
+          <button id="lh-blank-btn" onclick="setLetterheadMode('blank')" class="bg-signal text-black font-semibold px-3.5 py-1.5 cursor-pointer">Official Blank Template</button>
+          <button id="lh-proposal-btn" onclick="setLetterheadMode('proposal')" class="border border-white/25 text-white/80 hover:border-signal px-3.5 py-1.5 cursor-pointer">Sample Client Proposal</button>
+        </div>
+      </div>
+
+      <div class="relative bg-gradient-to-br from-[#232328] via-[#16161A] to-[#0E0E10] border border-white/10 p-8 sm:p-14 lg:p-20 flex items-center justify-center min-h-[680px] sm:min-h-[820px] overflow-hidden">
+        <!-- Matte Black Corporate Envelope with Orange Trim -->
+        <div class="hidden sm:block absolute left-8 md:left-16 lg:left-28 top-1/2 -translate-y-1/2 -rotate-[8deg] w-[300px] md:w-[370px] aspect-[2.15/1] bg-[#111114] border border-white/10 shadow-2xl z-10 overflow-hidden">
+          <svg viewBox="0 0 400 186" class="w-full h-full block">
+            <rect width="400" height="186" fill="#111114"/>
+            <polygon points="0,0 400,0 200,108" fill="#18181D" stroke="#F99E35" stroke-width="2.2"/>
+            <text x="20" y="164" fill="#F99E35" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2">HAKIMI · DAHOD</text>
+          </svg>
+        </div>
+
+        <!-- A4 Letterhead Sheet -->
+        <div class="relative z-20 w-full max-w-[560px] aspect-[210/297] bg-white text-[#111111] -rotate-[2deg] a4-paper-shadow p-7 sm:p-10 flex flex-col justify-between overflow-hidden">
+          <div id="lh-watermark" class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.05]"></div>
+
+          <div class="relative z-10">
+            <div class="flex items-start justify-between gap-4 pb-4">
+              <div class="flex items-center gap-3.5">
+                <div id="lh-logo-light" class="w-14 sm:w-16 aspect-[327/252] shrink-0"></div>
+                <div>
+                  <div class="font-brand font-bold text-xl sm:text-2xl tracking-[0.02em] text-black leading-none">HAKIMI</div>
+                  <div class="font-brand font-normal text-xs sm:text-[13px] text-[#F99E35] mt-0.5">Engineers and Contractors</div>
+                  <div class="font-brand font-normal text-[9.5px] text-[#222222] tracking-wide mt-0.5">Planning - Consulting - Contracting</div>
+                </div>
+              </div>
+              <div class="text-right font-mono text-[9.5px] text-[#52525B] shrink-0">
+                <div class="font-semibold text-[#111111]">Dahod, Gujarat</div>
+                <div>Est. 2020</div>
+              </div>
+            </div>
+            <div class="h-[2px] bg-[#F99E35] w-full"></div>
+            <div class="h-[0.75px] bg-[#111111] w-full mt-[2.5px]"></div>
+          </div>
+
+          <div id="lh-body-blank" class="relative z-10 flex-1 py-8 flex flex-col gap-5 text-[11px] font-mono text-[#52525B]">
+            <div class="grid grid-cols-2 gap-4">
+              <div><span class="uppercase text-[9px] text-[#111111] font-semibold">Ref:</span> <span class="inline-block border-b border-dashed border-[#A1A1AA] w-24"></span></div>
+              <div class="text-right"><span class="uppercase text-[9px] text-[#111111] font-semibold">Date:</span> <span class="inline-block border-b border-dashed border-[#A1A1AA] w-24"></span></div>
+            </div>
+            <div class="flex-1 flex items-center justify-center text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">Official Blank Letterhead</div>
+          </div>
+
+          <div id="lh-body-proposal" class="relative z-10 flex-1 py-7 hidden flex-col justify-between text-[11px] text-[#27272A] leading-relaxed">
+            <div class="space-y-3">
+              <div class="flex justify-between font-mono text-[9.5px] text-[#52525B]">
+                <span>Ref: HEC/DHD/2026/014</span><span>18 December 2026</span>
+              </div>
+              <div class="font-bold text-[#111111]">Subject: Proposal for Residential G+2 Planning &amp; Turnkey Contracting</div>
+              <p>Dear Sir / Madam,</p>
+              <p>Thank you for inviting <strong>Hakimi Engineers and Contractors</strong> to review your upcoming residential project in Dahod. Our scope covers complete CAD planning, structural consulting, and site execution.</p>
+            </div>
+            <div class="pt-4">
+              <div class="font-brand font-bold text-xs text-[#111111]">Er. Yusuf Godhrawala &amp; Er. Idris Modi</div>
+              <div class="font-mono text-[9px] text-signalDeep">Founders, Hakimi Engineers and Contractors</div>
+            </div>
+          </div>
+
+          <div class="relative z-10 pt-3 border-t border-[#F99E35] grid grid-cols-3 gap-2 text-[8px] sm:text-[9px] leading-snug text-[#27272A]">
+            <div><div class="font-bold text-[#111111]">Er. Yusuf Godhrawala (B.E. Civil)</div><div class="font-mono text-[#52525B]">+91 84603 82858</div></div>
+            <div class="text-center"><div class="font-bold text-[#111111]">Er. Idris Modi (B.E. Civil)</div><div class="font-mono text-[#52525B]">+91 88662 25978</div></div>
+            <div class="text-right"><div class="font-mono text-[#111111] break-all">hakimiengineersandcontractors@gmail.com</div><div class="text-[#52525B]">Dahod, Gujarat</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ARTBOARD 10 — INTERACTIVE CAD FLOOR PLAN & SITE BOARD TESTER
+    ================================================================= -->
+    <section
+      id="artboard-10"
+      class="bg-blueprint grid-cad text-white px-6 sm:px-14 lg:px-20 py-20 lg:py-28 border-b border-white/10"
+    >
+      <div class="flex flex-wrap justify-between items-end gap-5 border-b border-white/15 pb-5 mb-8">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal flex items-center gap-2 mb-2">
+            <span class="w-2 h-2 bg-signal"></span> 10 / INTERACTIVE CAD &amp; SITE BOARD
+          </span>
+          <h2 class="font-brand font-bold text-3xl sm:text-5xl">12.80 m × 10.20 m Floor Plan</h2>
+        </div>
+        <div class="flex gap-2 hide-in-export font-mono text-[10px] uppercase">
+          <button onclick="toggleCadLayer('cad-dims', this)" class="px-3 py-1.5 border border-signal text-signal cursor-pointer">Dimensions</button>
+          <button onclick="toggleCadLayer('cad-labels', this)" class="px-3 py-1.5 border border-signal text-signal cursor-pointer">Labels</button>
+        </div>
+      </div>
+
+      <div class="mb-5 bg-white/5 border border-white/15 px-5 py-3 flex flex-wrap justify-between items-center gap-3 font-mono text-xs">
+        <span id="cad-hud-title" class="text-signal font-semibold uppercase">Click or hover any room to inspect</span>
+        <span id="cad-hud-area" class="text-white/80">12.80 m × 10.20 m · 130.56 sq.m (1,405 sq.ft)</span>
+      </div>
+
+      <div class="bg-[#070E1A] border border-skyArch/25 p-4 sm:p-8 overflow-x-auto mb-10">
+        <svg viewBox="0 0 980 610" class="w-full min-w-[700px] h-auto">
+          <g opacity="0.24">
+            <rect class="cad-room cursor-pointer" data-name="Bedroom 1" data-size="3.20 × 3.60 m · 11.52 sq.m" x="80" y="90" width="210" height="190" fill="#F99E35"/>
+            <rect class="cad-room cursor-pointer" data-name="4× Toilets (1.35 × 2.10 m each)" data-size="2.84 sq.m each · 11.34 sq.m total" x="290" y="90" width="230" height="190" fill="#38BDF8"/>
+            <rect class="cad-room cursor-pointer" data-name="Bedroom 2" data-size="3.05 × 3.60 m · 10.98 sq.m" x="520" y="90" width="200" height="190" fill="#F99E35"/>
+            <rect class="cad-room cursor-pointer" data-name="Kitchen" data-size="2.60 × 2.40 m · 6.24 sq.m" x="80" y="280" width="210" height="170" fill="#22C55E"/>
+            <rect class="cad-room cursor-pointer" data-name="Living / Dining" data-size="5.00 × 3.60 m · 18.00 sq.m" x="290" y="280" width="230" height="170" fill="#38BDF8"/>
+            <rect class="cad-room cursor-pointer" data-name="Bedroom 3" data-size="3.05 × 3.30 m · 10.06 sq.m" x="520" y="280" width="200" height="170" fill="#F99E35"/>
+            <rect class="cad-room cursor-pointer" data-name="Balcony 2" data-size="1.20 × 3.60 m · 4.32 sq.m" x="720" y="90" width="80" height="190" fill="#94A3B8"/>
+            <rect class="cad-room cursor-pointer" data-name="Balcony 1" data-size="1.20 × 3.30 m · 3.96 sq.m" x="720" y="280" width="80" height="170" fill="#94A3B8"/>
+          </g>
+          <g fill="none" stroke="#E4EBFE" stroke-width="3">
+            <rect x="80" y="90" width="640" height="360"/>
+            <line x1="290" y1="90" x2="290" y2="450" stroke-width="2"/>
+            <line x1="520" y1="90" x2="520" y2="450" stroke-width="2"/>
+            <line x1="80" y1="280" x2="720" y2="280" stroke-width="2"/>
+            <rect x="720" y="90" width="80" height="190" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <rect x="720" y="280" width="80" height="170" stroke-width="1.5" stroke-dasharray="6 4"/>
+          </g>
+          <g id="cad-labels" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#FFFFFF" pointer-events="none">
+            <text x="185" y="190" font-size="12" font-weight="600">BEDROOM 1</text><text x="185" y="208" font-size="10" fill="#F99E35">3.20 × 3.60 m</text>
+            <text x="405" y="190" font-size="10" fill="#7DD3FC">4× TOILETS</text><text x="405" y="206" font-size="9">1.35 × 2.10 m</text>
+            <text x="620" y="190" font-size="12" font-weight="600">BEDROOM 2</text><text x="620" y="208" font-size="10" fill="#F99E35">3.05 × 3.60 m</text>
+            <text x="185" y="365" font-size="12" font-weight="600">KITCHEN</text><text x="185" y="383" font-size="10" fill="#86EFAC">2.60 × 2.40 m</text>
+            <text x="405" y="365" font-size="12" font-weight="600">LIVING / DINING</text><text x="405" y="383" font-size="10" fill="#7DD3FC">5.00 × 3.60 m</text>
+            <text x="620" y="365" font-size="12" font-weight="600">BEDROOM 3</text><text x="620" y="383" font-size="10" fill="#F99E35">3.05 × 3.30 m</text>
+            <text x="760" y="185" font-size="8.5" fill="#E4EBFE" transform="rotate(-90 760 185)">BALCONY 2 · 1.20×3.60</text>
+            <text x="760" y="365" font-size="8.5" fill="#E4EBFE" transform="rotate(-90 760 365)">BALCONY 1 · 1.20×3.30</text>
+          </g>
+          <g id="cad-dims" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#F99E35" stroke="#F99E35" stroke-width="0.9">
+            <line x1="80" y1="50" x2="720" y2="50"/><text x="400" y="38" text-anchor="middle" stroke="none">12.80 m</text>
+            <line x1="46" y1="90" x2="46" y2="450"/><text x="32" y="270" text-anchor="middle" stroke="none" transform="rotate(-90 32 270)">10.20 m</text>
+          </g>
+          <g transform="translate(895, 110)">
+            <circle r="26" fill="none" stroke="#F99E35" stroke-width="1.2"/>
+            <polygon points="0,-18 6,10 0,4 -6,10" fill="#F99E35"/>
+            <text y="-32" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#FFFFFF">N</text>
+          </g>
+          <!-- Title Block -->
+          <g transform="translate(80, 495)">
+            <rect width="860" height="84" fill="#0B1424" stroke="#E4EBFE" stroke-opacity="0.45" stroke-width="1.5"/>
+            <line x1="305" y1="0" x2="305" y2="84" stroke="#E4EBFE" stroke-opacity="0.3"/>
+            <g transform="translate(16, 13) scale(0.23)" id="cad-title-logo"></g>
+            <text x="106" y="32" fill="#FFFFFF" font-family="'Myriad Pro','Myriad','Source Sans 3',sans-serif" font-weight="700" font-size="20">HAKIMI</text>
+            <text x="106" y="48" fill="#F99E35" font-family="'Myriad Pro','Myriad','Source Sans 3',sans-serif" font-size="11">Engineers and Contractors</text>
+            <text x="106" y="64" fill="#FFFFFF" font-family="'Myriad Pro','Myriad','Source Sans 3',sans-serif" font-size="9">Planning - Consulting - Contracting</text>
+            <text x="330" y="36" fill="#E4EBFE" font-family="JetBrains Mono, monospace" font-size="10">RESIDENTIAL 3BHK FLOOR PLAN · SCALE 1:100</text>
+            <text x="330" y="56" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">DAHOD, GUJARAT · DIMENSIONS IN METRES</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Live Site Hoarding / Signboard Tester -->
+      <div class="bg-[#0D0D0E] border border-white/15 p-6 sm:p-8 border-b-[8px] border-signal">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 mb-5 hide-in-export">
+          <label class="font-mono text-[10px] uppercase tracking-widest text-white/60 shrink-0">Live Site Board:</label>
+          <input id="site-board-input" type="text" value="HAKIMI RESIDENCY — PHASE II" oninput="document.getElementById('site-board-out').textContent = this.value || 'HAKIMI PROJECT'" class="flex-1 bg-white/5 border border-white/20 px-4 py-2 font-mono text-xs text-white focus:outline-none focus:border-signal" />
+        </div>
+        <div id="site-board-out" class="font-brand font-bold text-3xl sm:text-5xl uppercase tracking-tight">HAKIMI RESIDENCY — PHASE II</div>
+        <div class="font-mono text-xs text-signal mt-2">Planning - Consulting - Contracting · Dahod, Gujarat</div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ARTBOARD 11 — CREDITS, OUTCOMES & CALL TO ACTION (#0D0D0E)
+    ================================================================= -->
+    <section
+      id="artboard-11"
+      class="bg-obsidian text-white px-6 sm:px-14 lg:px-20 pt-24 pb-14"
+    >
+      <div class="max-w-3xl mx-auto text-center border-t-4 border-signal bg-charcoal p-10 sm:p-16 mb-14">
+        <div id="closing-seal" class="w-24 mx-auto aspect-[327/252] mb-6"></div>
+        <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-signal block mb-3">11 / Credits &amp; Contact</span>
+        <h2 class="font-brand font-bold text-3xl sm:text-5xl mb-4">Thank You For Viewing</h2>
+        <p class="text-sm sm:text-base text-white/70 leading-relaxed mb-8">
+          Complete identity system, site gear, visiting cards, executive A4 stationery, and CAD title blocks designed for Hakimi Engineers and Contractors (2020–2026).
+        </p>
+        <div class="border-t border-white/15 pt-6 font-mono text-xs text-white/85 space-y-1.5">
+          <div class="text-signal font-semibold uppercase tracking-widest">Idrish Bhatia — Brand Identity Designer</div>
+          <div>bhatia.idrish@gmail.com · +91-9428902460</div>
+          <div class="text-white/50 text-[10px] uppercase tracking-widest pt-1">Dahod / Ahmedabad, Gujarat · 2020–2026</div>
+        </div>
+      </div>
+
+      <footer class="border-t border-white/10 pt-5 flex flex-wrap justify-between items-center gap-4 font-mono text-[10px] uppercase tracking-widest text-white/45">
+        <span>© 2026 Hakimi Engineers &amp; Contractors</span>
+        <a href="#artboard-01" class="text-signal hover:text-white transition">Back to Top ↑</a>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[130] bg-black text-white border border-signal px-5 py-2 font-mono text-[11px] uppercase tracking-wider opacity-0 pointer-events-none transition-all duration-300 translate-y-3 rounded-full shadow-lg">
+    Copied
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. EXACT VERIFIED HAKIMI 4-LAYER LOGO MARK PATHS (viewBox="0 0 327 252")
+    // =========================================================================
+    const HAKIMI_PATHS = {
+      gear: "M45.8,57.0L43.5,61.8L44.0,66.0L60.0,86.0L61.2,89.8L61.0,93.0L49.2,114.5L45.0,126.0L41.0,141.0L38.2,144.0L34.5,145.5L12.8,147.2L8.2,149.0L5.0,154.0L4.8,170.0L6.2,176.0L9.8,179.0L16.0,180.2L35.0,181.8L38.2,183.2L40.8,186.0L49.0,212.5L60.8,234.8L60.8,239.2L57.5,245.0L58.0,246.0L105.0,243.2L106.0,242.2L91.8,228.8L86.0,222.0L80.0,213.2L73.0,199.2L68.8,185.2L66.8,172.0L66.5,158.2L67.8,146.2L70.8,134.2L74.8,123.8L80.8,112.8L91.2,99.0L99.5,90.8L112.5,81.0L126.5,73.8L138.0,69.8L154.2,66.8L172.5,66.8L185.0,68.8L202.8,74.8L217.2,82.8L231.0,93.8L241.8,105.8L251.0,120.8L255.8,132.5L260.0,152.8L260.5,171.0L258.0,187.2L253.0,201.8L245.0,216.2L234.8,229.2L221.2,242.8L267.2,245.5L268.2,243.2L266.0,238.8L266.0,235.0L277.8,213.0L286.8,185.2L289.0,183.0L292.0,181.8L316.2,179.5L319.0,178.0L321.8,174.2L322.2,156.0L321.8,153.0L319.2,149.2L313.8,147.2L290.8,145.0L288.5,143.8L285.8,140.2L282.8,128.2L277.8,114.2L266.0,92.0L266.0,88.8L267.0,86.2L281.8,68.5L283.5,64.5L283.5,61.5L280.5,56.0L267.5,44.0L263.2,43.5L259.2,45.0L239.2,61.0L233.5,60.8L222.2,54.0L211.8,49.0L200.8,45.0L188.5,42.0L184.8,40.0L181.8,35.2L179.8,12.5L177.8,7.8L173.2,5.0L158.0,4.8L151.8,6.0L148.2,9.5L147.2,13.0L145.2,35.2L143.8,38.8L141.0,41.0L126.2,45.0L115.2,49.0L102.5,55.2L94.2,60.5L91.5,61.2L85.8,60.0L69.5,46.2L63.5,43.5L59.8,44.0L57.0,45.8Z",
+      building: "M148.2,92.0L110.8,92.2L109.0,95.0L109.0,133.5L107.2,135.0L80.2,135.0L78.0,138.0L78.0,189.2L80.0,198.2L82.2,202.8L84.2,199.2L85.5,199.2L87.0,200.5L87.2,203.2L84.5,206.2L84.5,208.0L91.2,218.0L98.2,226.2L110.0,236.5L120.0,242.8L121.5,242.8L122.8,240.2L122.8,214.5L120.0,214.2L119.0,215.2L119.0,219.8L117.5,221.0L115.2,221.0L113.8,219.5L113.2,215.0L111.2,214.2L106.5,214.8L104.0,213.0L104.0,212.0L130.2,191.8L131.8,190.0L132.8,185.8L137.8,185.5L160.2,168.5L159.5,167.8L152.8,167.8L150.8,166.5L150.2,165.0L150.2,94.5Z M97.8,198.8L99.0,198.8L100.2,200.0L100.2,204.8L99.0,206.0L97.2,205.8L96.2,204.5L96.2,200.2Z M91.2,198.8L92.8,199.0L94.0,200.5L94.0,204.2L92.2,206.0L90.5,205.8L89.5,204.5L89.5,200.2Z M125.2,184.8L127.0,185.0L128.2,186.2L128.5,190.2L127.0,192.0L124.2,192.0L122.8,190.8L122.8,186.2Z M97.8,184.8L99.2,184.8L100.2,186.0L100.2,190.8L99.2,192.0L97.5,192.0L96.0,190.2L96.0,186.5Z M84.2,184.8L86.2,185.0L87.2,186.5L87.2,190.2L85.8,192.0L84.2,192.0L82.8,190.5L82.8,186.5Z M104.2,170.8L107.0,172.0L107.0,176.8L105.5,178.0L104.2,178.0L102.8,176.5L102.8,172.2Z M91.2,170.8L92.8,171.0L94.0,172.5L94.0,176.2L92.2,178.0L90.5,177.8L89.5,176.5L89.5,172.8Z M142.5,170.5L145.2,170.5L147.0,172.5L147.0,175.8L145.5,177.2L142.5,177.2L140.8,175.2L141.0,172.5Z M123.8,170.8L126.8,170.5L128.0,171.2L128.5,175.2L127.5,177.0L124.2,177.2L123.0,176.5L122.8,171.8Z M114.5,170.8L117.8,170.5L119.0,171.2L119.2,175.8L118.5,177.0L115.0,177.2L113.8,176.2L113.5,172.8Z M104.5,156.8L107.0,158.0L107.0,162.8L105.5,164.0L104.2,164.0L102.8,162.8L102.8,158.0Z M97.5,156.8L99.0,156.8L100.2,158.0L100.2,162.8L99.2,164.0L97.5,164.0L96.0,162.2L96.0,158.5Z M84.5,156.8L86.2,157.0L87.2,158.5L87.0,163.0L85.8,164.0L84.2,164.0L82.8,162.5L82.8,158.2Z M142.8,155.8L145.2,155.8L147.0,157.5L147.0,161.2L145.2,163.0L142.5,163.0L141.0,161.2L141.0,157.5Z M133.5,155.8L135.8,155.8L137.5,157.2L137.8,161.0L136.0,163.0L133.5,163.0L131.8,161.2L131.8,157.5Z M115.5,155.8L117.2,155.8L119.2,157.5L119.2,161.2L117.2,163.0L114.8,162.8L113.8,161.8L113.5,157.8Z M104.2,142.8L105.5,142.8L107.0,144.0L107.0,149.0L105.5,150.0L102.8,148.8L102.8,144.0Z M91.0,142.8L92.8,143.0L94.0,144.5L94.0,148.2L92.2,150.0L89.8,149.0L89.8,143.8Z M84.2,142.8L86.2,143.0L87.2,144.5L87.2,148.2L85.8,150.0L84.2,150.0L82.8,148.5L82.8,144.2Z M142.0,141.8L145.5,141.5L147.0,142.8L147.0,146.2L145.8,148.0L143.5,148.2L141.5,147.2L141.0,143.5Z M123.5,141.8L127.2,141.5L128.2,142.5L128.2,147.0L127.5,148.0L124.8,148.2L122.8,146.8L122.8,142.8Z M133.2,126.8L136.2,126.8L137.8,128.5L137.5,132.5L136.0,133.8L133.8,133.8L131.8,132.2L131.8,128.5Z M124.2,126.8L127.2,126.8L128.2,128.0L128.2,132.2L125.8,134.0L122.8,132.2L122.8,128.0Z M114.8,126.8L118.0,126.8L119.0,127.8L119.2,132.2L117.2,133.8L113.8,132.8L113.5,128.2Z M114.2,112.8L117.8,112.2L119.2,113.5L119.2,117.5L118.5,118.8L114.8,119.0L113.8,118.0L113.5,114.2Z M133.5,112.2L135.2,112.0L137.5,113.5L137.8,117.2L136.5,119.0L133.0,119.0L131.8,117.5L131.8,114.0Z",
+      excavator: "M194.2,79.0L189.0,84.5L185.8,89.2L184.5,89.5L181.5,88.0L179.8,88.0L178.2,89.2L178.0,91.5L180.0,95.2L180.0,100.2L178.0,105.5L174.0,109.8L174.2,111.2L176.8,114.8L175.0,116.0L167.5,116.5L163.2,119.5L161.2,124.0L160.5,128.2L161.2,136.0L167.2,144.8L180.0,157.8L182.2,157.2L184.2,154.8L185.5,155.0L188.0,157.5L189.8,157.8L192.2,153.8L196.2,157.5L197.8,157.2L197.8,155.0L198.8,154.0L200.0,154.2L203.8,157.8L206.5,157.5L207.5,155.8L205.8,153.0L204.5,148.2L205.8,119.8L204.0,117.0L199.5,114.0L199.2,112.8L202.8,108.8L215.5,97.8L217.5,97.8L243.0,124.2L245.8,130.2L246.0,142.2L244.0,154.0L244.5,170.8L243.0,176.8L240.2,180.8L244.5,201.5L249.8,191.0L250.0,173.0L252.2,170.0L253.5,170.2L253.8,168.8L253.5,166.5L250.5,165.8L249.8,164.2L248.8,133.8L246.8,128.0L237.5,111.5L225.2,97.5L211.5,87.0L208.5,87.5L204.8,92.2L202.2,92.0L201.5,90.2L205.5,85.8L205.5,84.8L202.8,86.0L199.2,90.0L194.2,88.8L193.0,87.5L193.0,86.2L194.5,85.0L197.8,84.5L200.0,82.0L199.2,80.5L195.5,81.0Z",
+      house: "M242.0,210.2L178.2,161.0L176.2,160.5L173.5,162.0L111.5,210.5L116.8,211.2L121.5,209.8L125.2,207.0L126.5,207.5L126.0,241.5L127.5,242.8L133.0,242.8L134.5,241.5L135.2,238.8L135.2,227.5L136.5,225.8L152.2,225.8L153.5,227.5L153.2,240.0L154.0,241.5L163.5,241.8L164.8,240.0L164.5,221.8L166.0,219.8L187.5,219.8L189.0,222.5L189.0,241.5L191.0,242.5L194.8,243.0L196.8,242.8L198.8,241.2L199.8,238.2L200.0,228.2L202.2,225.8L215.2,225.8L217.5,228.2L218.2,234.5L222.0,232.8L225.0,230.2L226.5,228.0L227.2,224.0L227.0,208.2L229.0,207.5L232.8,210.5L236.2,211.2Z M184.5,193.8L185.0,194.2L184.8,196.5L181.5,201.0L178.5,201.0L177.2,200.0L176.8,196.2L177.5,194.0L180.8,193.2Z M168.0,194.2L171.2,192.8L173.5,192.8L175.2,193.8L176.2,196.0L175.8,200.5L172.8,201.0L169.0,197.8Z M178.0,184.5L181.2,185.0L184.8,188.2L185.0,191.2L184.2,192.0L179.5,192.2L177.8,191.5L176.5,189.5L176.5,187.5Z M175.0,184.2L176.2,187.0L175.8,191.0L173.8,192.2L168.8,191.8L167.8,190.2L170.0,186.5L171.8,185.0L174.0,184.0Z"
+    };
+
+    function markSVG(gear = '#F99E35', fg = '#FFFFFF') {
+      return `<svg viewBox="0 0 327 252" class="w-full h-full block" aria-hidden="true">
+        <path fill="${gear}" d="${HAKIMI_PATHS.gear}"/>
+        <path fill="${fg}" fill-rule="evenodd" d="${HAKIMI_PATHS.building}"/>
+        <path fill="${fg}" fill-rule="evenodd" d="${HAKIMI_PATHS.excavator}"/>
+        <path fill="${fg}" fill-rule="evenodd" d="${HAKIMI_PATHS.house}"/>
+      </svg>`;
+    }
+
+    // Hydrate standard emblem slots
+    document.getElementById('nav-mark').innerHTML = markSVG('#F99E35', '#FFFFFF');
+    document.getElementById('hero-logo').innerHTML = markSVG('#F99E35', '#FFFFFF');
+    document.getElementById('concept-composite').innerHTML = markSVG('#F99E35', '#FFFFFF');
+    document.getElementById('usage-dark-mark').innerHTML = markSVG('#F99E35', '#FFFFFF');
+    document.getElementById('usage-light-mark').innerHTML = markSVG('#F99E35', '#111111');
+    document.getElementById('lh-logo-light').innerHTML = markSVG('#F99E35', '#111111');
+    document.getElementById('lh-watermark').innerHTML = `<svg viewBox="0 0 327 252" class="w-[72%] h-auto"><path fill="#111111" d="${HAKIMI_PATHS.gear}"/></svg>`;
+    document.getElementById('closing-seal').innerHTML = markSVG('#F99E35', '#FFFFFF');
+    document.getElementById('cad-title-logo').innerHTML = `
+      <path fill="#F99E35" d="${HAKIMI_PATHS.gear}"/>
+      <path fill="#FFFFFF" fill-rule="evenodd" d="${HAKIMI_PATHS.building}"/>
+      <path fill="#FFFFFF" fill-rule="evenodd" d="${HAKIMI_PATHS.excavator}"/>
+      <path fill="#FFFFFF" fill-rule="evenodd" d="${HAKIMI_PATHS.house}"/>`;
+
+    // Artboard 03 — Concept Wireframe Cards
+    const concepts = [
+      { title: '01 · Open Gear', sub: 'Structure & Progress', d: HAKIMI_PATHS.gear, stroke: '#F99E35' },
+      { title: '02 · Excavator Arm', sub: 'Heavy Excavation', d: HAKIMI_PATHS.excavator, stroke: '#FFFFFF' },
+      { title: '03 · Apartment Towers', sub: 'Commercial & Flats', d: HAKIMI_PATHS.building, stroke: '#FFFFFF' },
+      { title: '04 · Residential House', sub: 'Family Homes', d: HAKIMI_PATHS.house, stroke: '#FFFFFF' }
+    ];
+    document.getElementById('concept-cards').innerHTML = concepts.map(c => `
+      <div class="bg-[#0B0B0D] border border-white/15 p-5 flex flex-col justify-between">
+        <div class="aspect-[327/252] flex items-center justify-center p-2">
+          <svg viewBox="0 0 327 252" class="w-full h-full">
+            <path d="${c.d}" fill="none" stroke="${c.stroke}" stroke-width="2" stroke-dasharray="3 2" opacity="0.9"/>
+          </svg>
+        </div>
+        <div class="border-t border-white/10 pt-3 mt-2">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-signal">${c.title}</div>
+          <div class="text-xs text-white/60 mt-0.5">${c.sub}</div>
+        </div>
+      </div>`).join('');
+
+    // Artboard 04 — Exploded Anatomy
+    document.getElementById('anatomy-svg').innerHTML = `
+      <line x1="163" y1="-35" x2="163" y2="285" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
+      <line x1="-55" y1="126" x2="385" y2="126" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
+      <path id="an-gear" class="logo-layer" data-layer="gear" fill="#F99E35" d="${HAKIMI_PATHS.gear}"/>
+      <path id="an-building" class="logo-layer" data-layer="building" fill="#FFFFFF" fill-rule="evenodd" d="${HAKIMI_PATHS.building}"/>
+      <path id="an-excavator" class="logo-layer" data-layer="excavator" fill="#FFFFFF" fill-rule="evenodd" d="${HAKIMI_PATHS.excavator}"/>
+      <path id="an-house" class="logo-layer" data-layer="house" fill="#FFFFFF" fill-rule="evenodd" d="${HAKIMI_PATHS.house}"/>
+      <g id="an-labels" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#F99E35" opacity="0" style="transition: opacity 0.3s ease;">
+        <text x="163" y="-22" text-anchor="middle">01 · GEAR</text>
+        <text x="-48" y="130">02 · BUILDING</text>
+        <text x="372" y="96" text-anchor="end">03 · EXCAVATOR</text>
+        <text x="163" y="290" text-anchor="middle">04 · HOUSE</text>
+      </g>`;
+
+    function updateExplode(val) {
+      const t = val / 100;
+      document.getElementById('explode-val').textContent = `${val}%`;
+      document.getElementById('an-gear').style.transform = `translate(0px, ${-t * 28}px)`;
+      document.getElementById('an-building').style.transform = `translate(${-t * 48}px, ${-t * 8}px)`;
+      document.getElementById('an-excavator').style.transform = `translate(${t * 46}px, ${-t * 18}px)`;
+      document.getElementById('an-house').style.transform = `translate(0px, ${t * 38}px)`;
+      document.getElementById('an-labels').style.opacity = t > 0.25 ? String((t - 0.25) / 0.75) : '0';
+    }
+    function resetExplode() {
+      document.getElementById('explode-slider').value = 0;
+      updateExplode(0);
+      focusAnatomy(null);
+    }
+    function focusAnatomy(layer) {
+      const svg = document.getElementById('anatomy-svg');
+      if (!layer) {
+        svg.classList.remove('anatomy-dimmed');
+        svg.querySelectorAll('.logo-layer').forEach(p => p.classList.remove('is-active'));
+        document.querySelectorAll('.anatomy-chip').forEach(b => b.classList.remove('border-signal'));
+        return;
+      }
+      svg.classList.add('anatomy-dimmed');
+      svg.querySelectorAll('.logo-layer').forEach(p => p.classList.toggle('is-active', p.dataset.layer === layer));
+      document.querySelectorAll('.anatomy-chip').forEach(b => b.classList.toggle('border-signal', b.dataset.chip === layer));
+    }
+
+    // =========================================================================
+    // 2. ARTBOARD 07 — UNIFIED 3D ENGRAVED SAFETY HELMET (DEAD-CENTER cx=600)
+    // =========================================================================
+    let currentShell = 'white';
+    let currentEngraveStyle = 'color';
+
+    const SHELL_PALETTES = {
+      white: {
+        stops: ['#FFFFFF', '#EFEFEB', '#D2D2CE', '#A6A6A0'],
+        brim: ['#F7F7F4', '#D8D8D3', '#9E9E99'],
+        ridge: '#EFEFEB', ribL: '#E5E5E0', ribR: '#D0D0CB', lugL: '#C4C4BF', lugR: '#9E9E99',
+        colorGear: '#F99E35', colorInk: '#1A1A1C', colorSub: '#F99E35',
+        blindFill: '#B6B6B0'
+      },
+      black: {
+        stops: ['#46464B', '#242428', '#111113', '#050506'],
+        brim: ['#36363B', '#18181B', '#050506'],
+        ridge: '#2C2C32', ribL: '#26262C', ribR: '#1A1A1E', lugL: '#2A2A30', lugR: '#121215',
+        colorGear: '#F99E35', colorInk: '#FFFFFF', colorSub: '#F99E35',
+        blindFill: '#3D3D42'
+      },
+      orange: {
+        stops: ['#FFB257', '#F99E35', '#CC7010', '#7A3E02'],
+        brim: ['#FFA842', '#D97B16', '#7A3E02'],
+        ridge: '#FFA63E', ribL: '#F5962B', ribR: '#CC7010', lugL: '#D47514', lugR: '#8F4804',
+        colorGear: '#1A1A1C', colorInk: '#FFFFFF', colorSub: '#1A1A1C',
+        blindFill: '#A85706'
+      }
+    };
+
+    function updateHelmetAppearance() {
+      const p = SHELL_PALETTES[currentShell];
+      p.stops.forEach((c, i) => document.getElementById(`shellStop${i}`).setAttribute('stop-color', c));
+      p.brim.forEach((c, i) => document.getElementById(`brimStop${i}`).setAttribute('stop-color', c));
+      document.getElementById('ridgeCenter').setAttribute('fill', p.ridge);
+      document.getElementById('ribLeft').setAttribute('fill', p.ribL);
+      document.getElementById('ribRight').setAttribute('fill', p.ribR);
+      document.getElementById('lugLeft').setAttribute('fill', p.lugL);
+      document.getElementById('lugRight').setAttribute('fill', p.lugR);
+
+      const gear = currentEngraveStyle === 'blind' ? p.blindFill : p.colorGear;
+      const ink = currentEngraveStyle === 'blind' ? p.blindFill : p.colorInk;
+      const sub = currentEngraveStyle === 'blind' ? p.blindFill : p.colorSub;
+
+      document.getElementById('helmetEmblemGroup').innerHTML = `
+        <path fill="${gear}" d="${HAKIMI_PATHS.gear}"/>
+        <path fill="${ink}" fill-rule="evenodd" d="${HAKIMI_PATHS.building}"/>
+        <path fill="${ink}" fill-rule="evenodd" d="${HAKIMI_PATHS.excavator}"/>
+        <path fill="${ink}" fill-rule="evenodd" d="${HAKIMI_PATHS.house}"/>`;
+      document.getElementById('helmetTxt1').setAttribute('fill', ink);
+      document.getElementById('helmetTxt2').setAttribute('fill', sub);
+      document.getElementById('helmetTxt3').setAttribute('fill', ink);
+    }
+    updateHelmetAppearance();
+
+    function setHelmetFinish(shell, btn) {
+      currentShell = shell;
+      resetHelmetPhoto();
+      updateHelmetAppearance();
+      document.querySelectorAll('.h-finish-btn').forEach(b => {
+        b.className = 'h-finish-btn border border-white/25 text-white/80 hover:border-signal px-3 py-1.5 cursor-pointer';
+      });
+      btn.className = 'h-finish-btn bg-white text-black font-semibold px-3 py-1.5 cursor-pointer';
+    }
+    function setEngraveStyle(style) {
+      currentEngraveStyle = style;
+      updateHelmetAppearance();
+      document.getElementById('engrave-color-btn').className = style === 'color' ? 'bg-signal text-black font-semibold px-3 py-1.5 cursor-pointer' : 'border border-white/25 text-white/80 hover:border-signal px-3 py-1.5 cursor-pointer';
+      document.getElementById('engrave-blind-btn').className = style === 'blind' ? 'bg-signal text-black font-semibold px-3 py-1.5 cursor-pointer' : 'border border-white/25 text-white/80 hover:border-signal px-3 py-1.5 cursor-pointer';
+    }
+    function setHelmetLogoScale(val) {
+      document.getElementById('helmetScaleSlider').value = val;
+      document.getElementById('helmetScaleVal').textContent = `${val}%`;
+      const s = val / 100;
+      document.getElementById('helmetLogoScaleGroup').setAttribute('transform', `translate(600, 330) scale(${s}) translate(-600, -330)`);
+    }
+    function toggleHelmetSafeZone() {
+      const hidden = document.getElementById('helmetSafeZone').classList.toggle('hidden');
+      document.getElementById('safezone-btn').textContent = hidden ? 'Show Safe Zone' : 'Hide Safe Zone';
+    }
+    function uploadHelmetPhoto(e) {
+      const file = e.target.files[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        const img = document.getElementById('helmetCustomPhoto');
+        img.src = ev.target.result;
+        img.classList.remove('hidden');
+        document.getElementById('backToVectorBtn').classList.remove('hidden');
+      };
+      r.readAsDataURL(file);
+    }
+    function resetHelmetPhoto() {
+      document.getElementById('helmetCustomPhoto').classList.add('hidden');
+      document.getElementById('backToVectorBtn').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 3. ARTBOARD 08 — ZERO-OVERLAP VISITING CARDS (1125×675)
+    // =========================================================================
+    const VC_SKY_LIGHT = "M773,616L774,639L779,640L780,616L778,618Z M760,580L759,607L764,607L764,581Z M803,555L803,637L801,639L799,637L799,619L795,617L795,613L792,616L787,614L785,656L788,658L813,657L813,609L815,607L816,657L820,657L821,653L831,653L831,638L833,637L835,639L834,653L838,653L839,657L846,657L848,666L855,671L855,674L860,674L860,574L851,574L848,579L848,601L841,603L839,600L841,599L841,559L839,556L820,555L819,551Z M764,547L759,549L760,574L764,573L764,552L762,551Z M753,522L751,530L745,535L745,551L740,574L740,674L753,674Z";
+    const VC_MID_CRANE = "M932,427L930,429L933,429L921,438L925,443L927,459L931,449L937,451L936,456L940,448L937,446L938,440L932,432Z M784,352L782,372L778,373L778,376L782,377L783,409L781,411L772,410L772,392L770,410L765,413L766,442L759,445L756,439L755,674L763,674L763,664L772,663L773,645L782,646L781,658L784,658Z M759,612L765,613L764,622L758,621Z M774,611L783,613L781,641L772,640L772,613Z M769,611L769,623L767,621Z M759,579L765,580L764,608L758,607Z M774,578L784,579L781,608L772,607L772,580Z M769,578L770,607L768,609L767,580Z M774,545L782,547L782,574L780,576L772,574L772,547Z M769,545L769,576L767,574L767,547Z M774,512L780,512L783,515L782,543L772,542L772,514Z M769,512L771,536L769,543L767,541L767,514Z M764,512L766,515L765,574L759,576L758,547L763,546L763,542L758,541L758,513Z M780,479L783,508L778,511L772,509L772,481Z M768,479L771,482L769,510L767,508Z M758,479L766,480L764,511L758,509Z M773,447L782,448L783,475L781,477L772,476Z M768,447L770,448L769,477L767,476Z M764,447L766,475L759,478L758,448Z M774,414L782,415L783,441L781,444L774,445L772,443L772,416Z M768,414L770,415L769,444L767,443Z M878,310L879,344L918,344L917,308L880,308Z M890,318L904,319L903,335L891,336L889,334Z M1093,299L1092,396L1090,399L1087,397L1085,380L1085,331L1086,383L1084,384L1084,398L1081,399L1080,443L1063,443L1054,433L1055,429L1047,443L1027,441L1024,358L1023,397L1021,399L1018,397L1017,326L1016,397L1012,398L1011,342L1007,441L1005,443L982,443L980,441L980,398L975,397L975,315L973,397L971,399L968,397L967,299L965,397L962,399L960,396L959,331L958,397L954,399L955,464L952,467L944,466L940,458L936,460L938,464L936,467L911,465L909,376L907,376L907,398L905,400L902,398L901,389L897,400L895,398L895,384L892,384L893,397L890,400L891,554L911,554L912,497L919,498L920,554L919,499L921,497L928,498L927,554L930,554L930,497L935,498L935,550L935,499L944,498L945,550L944,499L954,495L954,550L963,550L964,554L980,554L981,497L1005,497L1007,499L1007,553L1013,555L1013,561L1020,568L1020,634L1022,634L1023,616L1026,618L1026,634L1029,634L1029,591L1033,591L1033,606L1036,605L1036,581L1027,579L1027,572L1036,570L1027,568L1027,498L1080,497L1081,500L1103,500L1103,487L1107,486L1107,400L1101,396L1101,315L1099,397L1097,399L1094,397Z M980,455L983,452L984,454L1007,453L1007,465L1005,467L982,467Z M1058,450L1063,444L1080,444L1082,448L1080,452L1060,452Z M980,445L1006,444L1007,451L1005,454L1004,452L981,452Z M1027,445L1047,443L1050,450L1049,463L1053,453L1058,462L1059,454L1080,453L1082,464L1059,467L1028,466L1027,454L1047,454L1047,452L1028,452Z M899,257L892,257L888,260L888,266L895,271L892,278L893,287L896,287L898,292L897,298L893,299L890,296L892,299L901,295L901,291L895,285L895,270L902,263Z M760,210L766,214L769,211L770,215L774,211L784,212L785,208L789,210L788,212L790,208L798,208L800,211L801,208L806,208L807,215L810,208L817,208L819,219L816,222L862,222L872,232L882,229L882,225L886,222L903,222L912,232L923,229L928,222L937,222L936,206L910,206L908,203L902,206L774,207L772,205L772,180L774,178L784,180L782,181L782,204L784,204L783,159L782,174L775,176L772,170L770,176L770,206L767,205L767,188L766,205Z M927,208L936,209L935,221L926,220Z M919,208L925,209L926,217L923,221L918,220Z M899,208L905,209L904,221L898,219Z M888,208L897,209L896,221L887,220Z M860,208L866,209L865,221L858,219Z M829,208L838,209L839,219L837,221L828,220Z M907,207L917,208L915,221L906,219Z M884,207L886,219L880,221L879,209Z M869,207L878,208L876,221L867,219Z M848,207L858,209L856,221L847,219Z M841,207L847,210L845,221L839,219Z M820,207L827,209L826,221L820,220Z";
+    const VC_DARK_BLDG = "M854,672L846,667L846,659L839,660L838,656L833,654L833,640L833,654L822,655L820,660L815,658L815,610L815,658L779,659L777,665L764,664L764,674L854,674Z M1124,496L1111,496L1109,488L1104,488L1103,501L1052,501L1038,512L1036,635L1032,634L1031,591L1030,634L1025,634L1025,618L1023,618L1023,634L1019,634L1019,568L1011,561L1011,555L964,555L963,551L935,551L933,556L866,555L866,561L864,564L862,563L862,674L888,674L889,639L955,674L1011,674L1012,652L1014,653L1014,674L1017,674L1019,669L1020,674L1037,674L1053,650L1061,648L1061,595L1065,593L1065,587L1088,587L1091,582L1108,583L1109,567L1111,568L1111,583L1119,582L1120,586L1124,586Z M1078,539L1080,540L1079,586L1077,585Z";
+    const VC_DEEP_CORNER = "M888,638L888,674L956,674Z M1078,537L1078,586L1065,587L1066,592L1061,594L1061,648L1053,650L1037,674L1124,674L1124,587L1120,587L1119,583L1111,582L1111,567L1108,567L1108,583L1107,581L1106,583L1088,583L1087,587L1080,586L1080,538Z";
+
+    const QR_41_HEX = [
+      '00339f1f000', '009c49eb000', '00f2e751800', '00ae8b03000', '00687b0c800', '00364644000', '00aaaaaa800', '00f92b0a800',
+      '82cd83fc670', '2550db35498', '5edc005cd90', '09a691985d0', 'ca3ad190e98', '3530c242db8', 'a2a8001b7e0', '9dd00009070',
+      'f6c80013528', '4028000c2c8', '938400099a8', '7084001f6d0', 'c6b800080f0', 'f5940013140', '72280016220', 'f1800019d70',
+      '02600008b60', '99dc0019fc0', '6af43f1eb08', '2c1081090e0', '165fc175a68', 'e8af8e8e1a8', 'cbc869690a8', 'a0cf1cbe758',
+      'ae67be88fb0', '00e04a4b8a0', '006fcdfbaa0', '000a63418c0', '003bd65ffd0', '005a3f59118', '003d8a387d0', '002b91922a8',
+      '008172c51c0'
+    ];
+
+    function buildQR41(gradId) {
+      const cells = 41, cell = 5.5, size = cells * cell;
+      let dots = '';
+      for (let r = 0; r < cells; r++) {
+        const bin = BigInt('0x' + QR_41_HEX[r]).toString(2).padStart(cells, '0');
+        for (let c = 0; c < cells; c++) {
+          if ((r < 8 && c < 8) || (r < 8 && c >= 33) || (r >= 33 && c < 8)) continue;
+          if (r >= 14 && r <= 26 && c >= 14 && c <= 26) continue;
+          if (bin[c] === '1') dots += `<circle cx="${(c + 0.5) * cell}" cy="${(r + 0.5) * cell}" r="${cell * 0.42}"/>`;
+        }
+      }
+      const eye = (x, y) => `
+        <rect x="${x}" y="${y}" width="${7 * cell}" height="${7 * cell}" rx="${cell * 1.4}" fill="none" stroke="url(#${gradId})" stroke-width="${cell * 1.05}"/>
+        <rect x="${x + 2 * cell}" y="${y + 2 * cell}" width="${3 * cell}" height="${3 * cell}" rx="${cell * 0.6}" fill="url(#${gradId})"/>`;
+      return `
+        <g transform="translate(804,195)">
+          <rect width="${size}" height="${size}" fill="#FFFFFF"/>
+          <g fill="url(#${gradId})">${dots}</g>
+          ${eye(0, 0)}${eye(34 * cell, 0)}${eye(0, 34 * cell)}
+          <rect x="${15.5 * cell}" y="${15.5 * cell}" width="${10 * cell}" height="${10 * cell}" rx="${cell * 2.5}" fill="#FFFFFF"/>
+          <rect x="${16.2 * cell}" y="${16.2 * cell}" width="${8.6 * cell}" height="${8.6 * cell}" rx="${cell * 2.1}" fill="none" stroke="url(#${gradId})" stroke-width="${cell * 1.05}"/>
+          <circle cx="${20.5 * cell}" cy="${20.5 * cell}" r="${2.1 * cell}" fill="none" stroke="url(#${gradId})" stroke-width="${cell * 0.95}"/>
+          <circle cx="${23 * cell}" cy="${18 * cell}" r="${0.55 * cell}" fill="url(#${gradId})"/>
+        </g>`;
+    }
+
+    function renderFrontCardSVG(uid, bevel) {
+      const fId = `vcf-bevel-${uid}`;
+      const def = bevel ? `
+        <defs><filter id="${fId}" x="-10%" y="-10%" width="120%" height="120%">
+          <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.5"/>
+        </filter></defs>` : '';
+      const fAttr = bevel ? `filter="url(#${fId})"` : '';
+      return `<svg viewBox="0 0 1125 675" class="w-full h-full block" role="img" aria-label="Hakimi Visiting Card Front">
+        ${def}
+        <rect width="1125" height="675" fill="#E4EBFE"/>
+        <path fill="#FBBE76" d="${VC_SKY_LIGHT}"/>
+        <path fill="#F59B34" d="${VC_MID_CRANE}"/>
+        <path fill="#CC730A" d="${VC_DARK_BLDG}"/>
+        <path fill="#B46101" d="${VC_DEEP_CORNER}"/>
+        <polygon points="0,0 788,0 472,675 0,675" fill="#000000"/>
+        <g>
+          <rect x="752" y="-120" width="66" height="270" rx="33" fill="#CB7248" opacity="0.88" transform="rotate(16.7 785 15)"/>
+          <rect x="795" y="-130" width="76" height="285" rx="38" fill="#FE9051" opacity="0.85" transform="rotate(16.7 833 12)"/>
+          <rect x="655" y="210" width="72" height="540" rx="36" fill="#FAA27C" opacity="0.82" transform="rotate(16.7 691 480)"/>
+          <rect x="608" y="260" width="78" height="500" rx="39" fill="#FA8D52" opacity="0.9" transform="rotate(16.7 647 510)"/>
+          <rect x="562" y="330" width="68" height="440" rx="34" fill="#FAA747" opacity="0.92" transform="rotate(16.7 596 550)"/>
+          <rect x="518" y="395" width="58" height="360" rx="29" fill="#FEFBE8" opacity="0.96" transform="rotate(16.7 547 575)"/>
+        </g>
+        <g transform="translate(155,155) scale(0.74)" ${fAttr}>
+          <path fill="#F99E35" d="${HAKIMI_PATHS.gear}"/>
+          <path fill="#FFFFFF" fill-rule="evenodd" d="${HAKIMI_PATHS.building}"/>
+          <path fill="#FFFFFF" fill-rule="evenodd" d="${HAKIMI_PATHS.excavator}"/>
+          <path fill="#FFFFFF" fill-rule="evenodd" d="${HAKIMI_PATHS.house}"/>
+        </g>
+        <text x="275" y="402" text-anchor="middle" fill="#FFFFFF" font-family="'Myriad Pro','Myriad','Source Sans 3',sans-serif" font-size="64" font-weight="700" letter-spacing="1">HAKIMI</text>
+        <text x="275" y="438" text-anchor="middle" fill="#F99E35" font-family="'Myriad Pro','Myriad','Source Sans 3',sans-serif" font-size="23" font-weight="400">Engineers and Contractors</text>
+        <text x="275" y="468" text-anchor="middle" fill="#FFFFFF" font-family="'Myriad Pro','Myriad','Source Sans 3',sans-serif" font-size="17" font-weight="400">Planning - Consulting - Contracting</text>
+      </svg>`;
+    }
+
+    function renderBackCardSVG(uid, cleanProof) {
+      const gId = `vcb-qr-${uid}`;
+      const clipId = `vcb-safe-${uid}`;
+      const name1 = cleanProof ? 'Er. Yusuf Godhrawala (B.E. Civil)' : 'Er. Yusuf godhrawala (B.E. CIVIL)';
+      const name2 = cleanProof ? 'Er. Idris Modi (B.E. Civil)' : 'Er.Idris Modi (B.E. CIVIL)';
+      return `<svg viewBox="0 0 1125 675" class="w-full h-full block" role="img" aria-label="Hakimi Visiting Card Back">
+        <defs>
+          <linearGradient id="${gId}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#E9494F"/>
+            <stop offset="100%" stop-color="#E4727C"/>
+          </linearGradient>
+          <clipPath id="${clipId}">
+            <polygon points="0,0 390,0 465,675 0,675"/>
+          </clipPath>
+        </defs>
+        <rect width="1125" height="675" fill="#FFFFFF"/>
+        <polygon points="0,0 391,0 675,675 0,675" fill="#000000"/>
+        <g transform="rotate(-16.7 480 40)">
+          <rect x="430" y="-120" width="56" height="200" rx="28" fill="#E28F31" opacity="0.92"/>
+          <rect x="474" y="-110" width="60" height="200" rx="28" fill="#CB7248" opacity="0.88"/>
+          <rect x="520" y="-95" width="56" height="190" rx="28" fill="#FEA57B" opacity="0.85"/>
+        </g>
+        <g transform="rotate(-16.7 615 470)">
+          <rect x="556" y="260" width="62" height="500" rx="28" fill="#CB7248" opacity="0.88"/>
+          <rect x="602" y="280" width="64" height="480" rx="28" fill="#FF9257" opacity="0.9"/>
+          <rect x="648" y="300" width="60" height="460" rx="28" fill="#FBA84A" opacity="0.92"/>
+        </g>
+        <g clip-path="url(#${clipId})">
+          <text x="58" y="122" font-family="'Myriad Pro','Myriad','Source Sans 3',sans-serif" font-size="38" font-weight="700" fill="#FFFFFF">HAKIMI</text>
+          <text x="58" y="158" font-family="'Myriad Pro','Myriad','Source Sans 3',sans-serif" font-size="21" font-weight="400" fill="#F99E35">Engineers and Contractors</text>
+          <text x="58" y="188" font-family="'Myriad Pro','Myriad','Source Sans 3',sans-serif" font-size="14" font-weight="400" fill="#FFFFFF">Planning - Consulting - Contracting</text>
+          <line x1="58" y1="210" x2="112" y2="210" stroke="#F99E35" stroke-width="2"/>
+          <text x="58" y="278" font-family="'Myriad Pro','Myriad','Source Sans 3',sans-serif" font-size="19.5" fill="#FFFFFF">${name1}</text>
+          <circle cx="76" cy="318" r="16" fill="#FFFFFF"/>
+          <text x="104" y="326" font-family="'Myriad Pro','Myriad','Source Sans 3',sans-serif" font-size="23" font-weight="700" fill="#F99E35">8460382858</text>
+          <text x="58" y="392" font-family="'Myriad Pro','Myriad','Source Sans 3',sans-serif" font-size="19.5" fill="#FFFFFF">${name2}</text>
+          <circle cx="76" cy="432" r="16" fill="#FFFFFF"/>
+          <text x="104" y="440" font-family="'Myriad Pro','Myriad','Source Sans 3',sans-serif" font-size="23" font-weight="700" fill="#F99E35">8866225978</text>
+          <circle cx="76" cy="528" r="16" fill="#FFFFFF"/>
+          <text x="104" y="534" font-family="'Myriad Pro','Myriad','Source Sans 3',sans-serif" font-size="13.5" font-weight="600" fill="#F99E35">hakimiengineersandcontractors@gmail.com</text>
+        </g>
+        ${buildQR41(gId)}
+        <text x="917" y="464" text-anchor="middle" font-family="'Myriad Pro','Myriad','Source Sans 3',sans-serif" font-size="17" fill="#111111">
+          Check out our <tspan font-weight="700">Instagram Page</tspan>
+        </text>
+      </svg>`;
+    }
+
+    let vcCleanProof = true, vcBevel = false;
+    function hydrateAllCards() {
+      document.getElementById('vc-spread-front').innerHTML = renderFrontCardSVG('sp-f', vcBevel);
+      document.getElementById('vc-spread-back').innerHTML = renderBackCardSVG('sp-b', vcCleanProof);
+      document.getElementById('vc-flip-front').innerHTML = renderFrontCardSVG('fl-f', vcBevel);
+      document.getElementById('vc-flip-back').innerHTML = renderBackCardSVG('fl-b', vcCleanProof);
+      document.getElementById('vc-fan-front').innerHTML = renderFrontCardSVG('fn-f', vcBevel);
+      document.getElementById('vc-fan-back').innerHTML = renderBackCardSVG('fn-b', vcCleanProof);
+    }
+    hydrateAllCards();
+
+    function setCardView(mode, btn) {
+      document.querySelectorAll('.vc-mode-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`vc-mode-${mode}`).classList.remove('hidden');
+      document.querySelectorAll('.card-tab-btn').forEach(b => {
+        b.className = 'card-tab-btn border border-white/20 text-white/75 hover:border-signal px-3.5 py-1.5 cursor-pointer';
+      });
+      btn.className = 'card-tab-btn bg-signal text-black font-semibold px-3.5 py-1.5 cursor-pointer';
+    }
+    function toggleCardProof() {
+      vcCleanProof = !vcCleanProof;
+      document.getElementById('proof-btn').textContent = `Proof: ${vcCleanProof ? 'Clean Proof' : 'Original Print'}`;
+      hydrateAllCards();
+    }
+    function toggleCardBevel() {
+      vcBevel = !vcBevel;
+      document.getElementById('bevel-btn').textContent = `Logo: ${vcBevel ? 'Card Bevel' : 'Flat Vector'}`;
+      hydrateAllCards();
+    }
+
+    // Artboard 09 — Letterhead Mode
+    function setLetterheadMode(mode) {
+      const blank = document.getElementById('lh-body-blank');
+      const prop = document.getElementById('lh-body-proposal');
+      const bBtn = document.getElementById('lh-blank-btn');
+      const pBtn = document.getElementById('lh-proposal-btn');
+      if (mode === 'blank') {
+        blank.classList.remove('hidden'); blank.classList.add('flex');
+        prop.classList.add('hidden'); prop.classList.remove('flex');
+        bBtn.className = 'bg-signal text-black font-semibold px-3.5 py-1.5 cursor-pointer';
+        pBtn.className = 'border border-white/25 text-white/80 hover:border-signal px-3.5 py-1.5 cursor-pointer';
+      } else {
+        prop.classList.remove('hidden'); prop.classList.add('flex');
+        blank.classList.add('hidden'); blank.classList.remove('flex');
+        pBtn.className = 'bg-signal text-black font-semibold px-3.5 py-1.5 cursor-pointer';
+        bBtn.className = 'border border-white/25 text-white/80 hover:border-signal px-3.5 py-1.5 cursor-pointer';
+      }
+    }
+
+    // Artboard 10 — CAD Interactions
+    function toggleCadLayer(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const hidden = el.style.display === 'none';
+      el.style.display = hidden ? '' : 'none';
+      btn.classList.toggle('border-signal', hidden);
+      btn.classList.toggle('text-signal', hidden);
+      btn.classList.toggle('opacity-50', !hidden);
+    }
+    document.querySelectorAll('.cad-room').forEach(r => {
+      const show = () => {
+        document.getElementById('cad-hud-title').textContent = r.dataset.name;
+        document.getElementById('cad-hud-area').textContent = r.dataset.size;
+      };
+      r.addEventListener('mouseenter', show);
+      r.addEventListener('click', show);
+    });
+
+    // Clean Export Mode + Esc shortcut
+    function toggleCleanExport() { document.body.classList.toggle('clean-export'); }
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && document.body.classList.contains('clean-export')) toggleCleanExport();
+    });
+
+    // Copy HEX + Toast
+    let toastTimer;
+    function copyHex(hex, name) {
+      const ta = document.createElement('textarea');
+      ta.value = hex; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      const t = document.getElementById('toast');
+      t.textContent = `Copied ${hex} — ${name}`;
+      t.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none'), 2200);
+    }
+
+    // Scroll Progress
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('scroll-progress').style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    });
+  </script>
+</body>
+</html>

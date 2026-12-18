@@ -724,7 +724,7 @@
     <!-- ================================================================
          ARTBOARD 08 — INTERACTIVE VISITING CARD SHOWCASE (1125×675)
     ================================================================= -->
-    <section
+  <section
       id="artboard-08"
       class="bg-obsidian text-white px-6 sm:px-14 lg:px-20 py-24 lg:py-32 border-b border-white/10 overflow-hidden"
     >
@@ -733,7 +733,7 @@
           <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal flex items-center gap-2 mb-2">
             <span class="w-2 h-2 bg-signal"></span> 08 / INTERACTIVE VISITING CARD SHOWCASE
           </span>
-          <h2 class="font-brand font-bold text-4xl sm:text-5xl">Print Cards</h2>
+          <h2 class="font-brand font-bold text-4xl sm:text-5xl">Print-Ready Visiting Cards</h2>
         </div>
         <span class="font-mono text-[10px] uppercase tracking-widest border border-signal/50 bg-signal/10 px-3 py-1 text-signal">1125 × 675 PX · 5:3</span>
       </div>
@@ -744,35 +744,56 @@
           <button onclick="setCardView('flip', this)" class="card-tab-btn border border-white/20 text-white/75 hover:border-signal px-3.5 py-1.5 cursor-pointer">3D Interactive Flip</button>
           <button onclick="setCardView('fan', this)" class="card-tab-btn border border-white/20 text-white/75 hover:border-signal px-3.5 py-1.5 cursor-pointer">Stacked Fan</button>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button id="proof-btn" onclick="toggleCardProof()" class="border border-signal/60 text-signal px-3 py-1.5 cursor-pointer">Proof: Clean Proof</button>
-          <button id="bevel-btn" onclick="toggleCardBevel()" class="border border-white/25 text-white/80 px-3 py-1.5 cursor-pointer">Logo: Flat Vector</button>
-        </div>
+        <span class="text-white/50 px-2">Click card in 3D Flip view to rotate</span>
       </div>
 
       <div id="vc-mode-spread" class="vc-mode-panel grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div>
-          <div id="vc-spread-front" class="aspect-[5/3] w-full shadow-[0_30px_75px_rgba(0,0,0,0.68)] ring-1 ring-white/10"></div>
+          <div class="aspect-[5/3] w-full shadow-[0_30px_75px_rgba(0,0,0,0.68)] ring-1 ring-white/10 overflow-hidden bg-black">
+            <img src="front-card.jpg" alt="Hakimi Engineers and Contractors Visiting Card - Front" class="w-full h-full object-cover block" />
+          </div>
           <div class="font-mono text-[10px] uppercase tracking-widest text-white/50 mt-3">Front Card · Crane &amp; Skyline</div>
         </div>
         <div>
-          <div id="vc-spread-back" class="aspect-[5/3] w-full shadow-[0_30px_75px_rgba(0,0,0,0.68)] ring-1 ring-white/10"></div>
-          <div class="font-mono text-[10px] uppercase tracking-widest text-white/50 mt-3">Back Card · Safe-Zone Clipped + 41×41 QR</div>
+          <div class="aspect-[5/3] w-full shadow-[0_30px_75px_rgba(0,0,0,0.68)] ring-1 ring-white/10 overflow-hidden bg-black">
+            <img src="back-card.jpg" alt="Hakimi Engineers and Contractors Visiting Card - Back" class="w-full h-full object-cover block" />
+          </div>
+          <div class="font-mono text-[10px] uppercase tracking-widest text-white/50 mt-3">Back Card · Contact Details &amp; Instagram QR</div>
         </div>
       </div>
 
       <div id="vc-mode-flip" class="vc-mode-panel hidden max-w-[740px] mx-auto">
-        <div class="flip-scene" onclick="document.getElementById('vc-flip-card').classList.toggle('is-flipped')">
+        <div class="flip-scene cursor-pointer" onclick="document.getElementById('vc-flip-card').classList.toggle('is-flipped')">
           <div class="flip-card" id="vc-flip-card">
-            <div class="flip-face ring-1 ring-white/15" id="vc-flip-front"></div>
-            <div class="flip-face flip-face-back ring-1 ring-white/15" id="vc-flip-back"></div>
+            <div class="flip-face ring-1 ring-white/15 overflow-hidden bg-black">
+              <img src="front-card.jpg" alt="Hakimi Engineers and Contractors Visiting Card - Front" class="w-full h-full object-cover block" />
+            </div>
+            <div class="flip-face flip-face-back ring-1 ring-white/15 overflow-hidden bg-black">
+              <img src="back-card.jpg" alt="Hakimi Engineers and Contractors Visiting Card - Back" class="w-full h-full object-cover block" />
+            </div>
           </div>
         </div>
       </div>
 
       <div id="vc-mode-fan" class="vc-mode-panel hidden relative max-w-[960px] mx-auto min-h-[340px] sm:min-h-[460px] flex items-center justify-center py-8">
-        <div id="vc-fan-back" class="absolute w-[74%] sm:w-[60%] max-w-[560px] aspect-[5/3] shadow-2xl ring-1 ring-white/15 translate-x-10 sm:translate-x-24 -translate-y-4 rotate-6"></div>
-        <div id="vc-fan-front" class="relative z-10 w-[78%] sm:w-[62%] max-w-[580px] aspect-[5/3] shadow-2xl ring-1 ring-white/15 -translate-x-6 sm:-translate-x-14 translate-y-4 -rotate-3"></div>
+        <div class="absolute w-[74%] sm:w-[60%] max-w-[560px] aspect-[5/3] shadow-2xl ring-1 ring-white/15 translate-x-10 sm:translate-x-24 -translate-y-4 rotate-6 overflow-hidden bg-black">
+          <img src="back-card.jpg" alt="Hakimi Engineers and Contractors Visiting Card - Back" class="w-full h-full object-cover block" />
+        </div>
+        <div class="relative z-10 w-[78%] sm:w-[62%] max-w-[580px] aspect-[5/3] shadow-2xl ring-1 ring-white/15 -translate-x-6 sm:-translate-x-14 translate-y-4 -rotate-3 overflow-hidden bg-black">
+          <img src="front-card.jpg" alt="Hakimi Engineers and Contractors Visiting Card - Front" class="w-full h-full object-cover block" />
+        </div>
+      </div>
+
+      <!-- Hidden placeholders so the existing script does not overwrite your JPGs or throw errors -->
+      <div class="hidden" aria-hidden="true">
+        <div id="vc-spread-front"></div>
+        <div id="vc-spread-back"></div>
+        <div id="vc-flip-front"></div>
+        <div id="vc-flip-back"></div>
+        <div id="vc-fan-front"></div>
+        <div id="vc-fan-back"></div>
+        <button id="proof-btn" type="button"></button>
+        <button id="bevel-btn" type="button"></button>
       </div>
     </section>
 
